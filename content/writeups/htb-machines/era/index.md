@@ -8,6 +8,8 @@ tags: ["htb-machine", "idor", "php-wrappers", "ssh2", "linux-privesc", "cron"]
 ---
 **Box:** Era &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.79
 
+{{< figure src="solved.png" alt="HTB solved badge for Era" class="solved-badge" >}}
+
 Era is a three-act Linux box: an IDOR that leaks a backup full of password hashes, a PHP stream-wrapper injection that turns a download feature into remote code execution, and a root escalation against a "signature check" that validates the wrong thing.
 
 ## Recon

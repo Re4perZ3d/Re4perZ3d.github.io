@@ -8,6 +8,8 @@ tags: ["htb-machine", "nextjs", "cve-2025-29927", "lfi", "terraform", "linux-pri
 ---
 **Box:** Previous &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.83
 
+{{< figure src="solved.png" alt="HTB solved badge for Previous" class="solved-badge" >}}
+
 Previous is a modern web chain: a Next.js app whose middleware-based auth can be skipped with a single header (CVE-2025-29927), an LFI hiding behind that bypass, and a root escalation that abuses Terraform's provider *dev-override* mechanism under `sudo`. The theme throughout is "trusting the framework to enforce the boundary."
 
 ## Recon

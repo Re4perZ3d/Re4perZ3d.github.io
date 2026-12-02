@@ -8,6 +8,8 @@ tags: ["htb-machine", "active-directory", "bloodyad", "logon-script", "rodc", "p
 ---
 **Box:** Garfield &nbsp;·&nbsp; **OS:** Windows (AD / `garfield.htb`) &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.129.209.45
 
+{{< figure src="solved.png" alt="HTB solved badge for Garfield" class="solved-badge" >}}
+
 Garfield is a hands-on tour of Active Directory ACL abuse: a user whose write permissions let you hijack another user's **logon script**, a **ForceChangePassword** edge to an admin account, and a root finish that abuses a **Read-Only Domain Controller's** password-replication policy to cache and extract the Administrator hash.
 
 ## Enumeration

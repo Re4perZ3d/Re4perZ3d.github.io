@@ -8,6 +8,8 @@ tags: ["vulnlab", "active-directory", "ldap", "sebackupprivilege", "ntds", "shad
 ---
 **Box:** Baby &nbsp;·&nbsp; **Platform:** VulnLab &nbsp;·&nbsp; **OS:** Windows (AD / `baby.vl`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.55.173
 
+{{< figure src="solved.png" alt="HTB solved badge for Baby" class="solved-badge" >}}
+
 Baby is the canonical "read the description field" box, with a twist on the way in and a clean privilege-escalation finish. A password leaks through LDAP, a `MUST_CHANGE` flag is turned from a wall into a key, and `SeBackupPrivilege` is used the way it's meant to be abused — to read `NTDS.dit` off a live DC without ever being admin.
 
 ## Core techniques

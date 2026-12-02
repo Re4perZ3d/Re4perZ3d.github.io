@@ -8,6 +8,8 @@ tags: ["vulnlab", "active-directory", "adcs", "esc1", "certipy", "pre-created-co
 ---
 **Box:** Retro &nbsp;·&nbsp; **Platform:** VulnLab &nbsp;·&nbsp; **OS:** Windows (AD / `retro.vl`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.231.189
 
+{{< figure src="solved.png" alt="HTB solved badge for Retro" class="solved-badge" >}}
+
 Retro is a tidy tour of three AD misconfigurations that stack: a shared "just use one account" password handed out in a readable share, a pre-created computer object left with its default password, and an Active Directory Certificate Services template vulnerable to ESC1. The last one turns a machine account into Domain Admin without a single exploit binary.
 
 ## Recon

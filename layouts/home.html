@@ -1,11 +1,17 @@
 {{ define "main" }}
 
-<div class="intro-fx" id="introFx" hidden aria-hidden="true">
-  <canvas></canvas>
-  <div class="intro-slash"></div>
+<div class="intro-fx" id="introFx" hidden aria-hidden="true"
+     data-sfx-flame="{{ "audio/sfx-flame.mp3" | relURL }}"
+     data-sfx-slash="{{ "audio/sfx-slash.mp3" | relURL }}">
+  <canvas class="intro-gl"></canvas>
+  <canvas class="intro-sparks"></canvas>
   <p class="intro-kanji">闇</p>
-  <button type="button" class="intro-skip">skip (click / any key)</button>
+  <button type="button" class="intro-skip" tabindex="-1">skip intro <kbd>esc</kbd></button>
 </div>
+{{/* Uncover the intro before first paint so the page never flashes, and move it
+     out of <main> (its own stacking context) so it covers the dock and nav too.
+     If intro.js never runs, a CSS animation hides it again after 8s. */}}
+<script>try{if(sessionStorage.getItem("introPlayed")!=="1"&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var f=document.getElementById("introFx");document.body.appendChild(f);f.hidden=false}}catch(e){}</script>
 
 <section class="hero" aria-label="Intro">
   <pre class="banner" aria-label="{{ site.Title }}">    ____       __ __                 _____  _____     __

@@ -8,6 +8,8 @@ tags: ["htb-machine", "active-directory", "kerberos", "dpapi", "ntds", "recycle-
 ---
 **Box:** Voleur &nbsp;·&nbsp; **OS:** Windows (AD / `voleur.htb`) &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.76
 
+{{< figure src="solved.png" alt="HTB solved badge for Voleur" class="solved-badge" >}}
+
 Voleur is a long, authentic AD chain with a twist: NTLM is disabled, so everything runs over **Kerberos** (ticket in, ticket out). It walks through a cracked office document, a targeted kerberoast, an **AD recycle-bin restore**, **DPAPI** credential decryption, and finally a backup of `ntds.dit` exfiltrated from a **WSL** install on the DC.
 
 ## Foothold

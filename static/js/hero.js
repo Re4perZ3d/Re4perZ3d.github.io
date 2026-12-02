@@ -86,8 +86,13 @@
     });
   }
 
-  typeBoot(0, function () {
-    if (boot) setTimeout(function () { boot.classList.add("fade"); }, 500);
-    runStep(0);
-  });
+  function start() {
+    typeBoot(0, function () {
+      if (boot) setTimeout(function () { boot.classList.add("fade"); }, 500);
+      runStep(0);
+    });
+  }
+  // wait for the homepage intro (intro.js) to uncover the page before typing
+  if (window.__introRunning) document.addEventListener("intro:reveal", start, { once: true });
+  else start();
 })();

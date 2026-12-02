@@ -8,6 +8,8 @@ tags: ["htb-machine", "active-directory", "password-spray", "sebackupprivilege",
 ---
 **Box:** Cicada &nbsp;·&nbsp; **OS:** Windows (AD / `cicada.htb`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.231.149
 
+{{< figure src="solved.png" alt="HTB solved badge for Cicada" class="solved-badge" >}}
+
 Cicada is a pure-AD credential-hopping box: a default password posted to an HR share, a second password sitting in an LDAP `description`, a third hard-coded in a backup script, and finally a `Backup Operators` membership that turns `SeBackupPrivilege` into a full SAM dump. No exploits — just enumeration and the habit of reading every field.
 
 ## Recon

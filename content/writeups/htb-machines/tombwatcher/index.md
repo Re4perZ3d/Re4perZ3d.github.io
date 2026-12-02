@@ -8,6 +8,8 @@ tags: ["htb-machine", "active-directory", "adcs", "esc15", "gmsa", "shadow-crede
 ---
 **Box:** TombWatcher &nbsp;·&nbsp; **OS:** Windows (AD / `tombwatcher.htb`) &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.72
 
+{{< figure src="solved.png" alt="HTB solved badge for TombWatcher" class="solved-badge" >}}
+
 TombWatcher is an ACL-chaining marathon. Starting from one low-priv user, BloodHound maps a path that hops through six accounts using a different Active Directory primitive at each step, then finishes on **ESC15** (EKUwu / CVE-2024-49019) — arbitrary application-policy injection into a V1 certificate template on an unpatched CA.
 
 ## Recon & BloodHound

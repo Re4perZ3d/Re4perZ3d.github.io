@@ -8,6 +8,8 @@ tags: ["htb-machine", "active-directory", "gpp-password", "kerberoasting", "smb"
 ---
 **Box:** Active &nbsp;·&nbsp; **OS:** Windows (AD / `active.htb`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.29.205
 
+{{< figure src="solved.png" alt="HTB solved badge for Active" class="solved-badge" >}}
+
 Active is a two-move classic that still teaches the right lessons: anonymous SMB leads to a Group Policy Preferences password that Microsoft encrypted with a key they later published, and the service account it hands you has a Service Principal Name on the *Administrator* account — a kerberoast straight to Domain Admin.
 
 ## Core techniques

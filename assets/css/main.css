@@ -417,21 +417,32 @@ html.live-bg .bg-wallpaper { opacity: 0; }
 .cat-more { color: var(--cyan); }
 .cat-card:hover .cat-more { color: var(--purple); }
 
-/* ---- Amaterasu black-flame + Yami Sukehiro dimension-slash intro ---- */
-.intro-fx { position: fixed; inset: 0; z-index: 999; background: #000; overflow: hidden; opacity: 1; }
+/* ---- homepage intro: black flame -> dimension slash (static/js/intro.js) ---- */
+/* Black until the WebGL canvas paints (.is-live), then transparent so the cut can
+   show the real page. The failsafe hides it if intro.js never takes over. */
+.intro-fx { position: fixed; inset: 0; z-index: 999; overflow: hidden; background: #000;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  animation: intro-failsafe .3s ease 8s forwards; }
 .intro-fx[hidden] { display: none; }
-.intro-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.intro-slash { position: absolute; inset: -30% -30%; background: #000;
-  clip-path: polygon(0 0, 0 0, 0 0, 0 0); will-change: clip-path; }
-.intro-kanji { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0;
-  color: #f7768e; font-size: clamp(2.2rem, 10vw, 6rem); letter-spacing: .25em; font-weight: 800;
-  text-shadow: 0 0 30px rgba(247,118,142,.85), 0 0 80px rgba(0,0,0,.9); opacity: 0; pointer-events: none;
-  font-family: var(--mono); }
-.intro-skip { position: absolute; bottom: 1.25rem; right: 1.5rem; color: var(--dim); font-size: .72rem;
-  border: 1px solid var(--line); padding: .3rem .7rem; background: rgba(10,13,18,.6); opacity: 0;
-  transition: opacity .3s ease; font-family: var(--mono); cursor: pointer; }
+.intro-fx.is-live { background: transparent; }
+.intro-fx.is-leaving { opacity: 0; transition: opacity .22s ease; }
+/* 16px bleed on every side so the camera shake never uncovers the page edges */
+.intro-fx canvas { position: absolute; top: -16px; left: -16px; width: calc(100% + 32px); height: calc(100% + 32px);
+  display: block; transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0); }
+.intro-sparks { pointer-events: none; }
+.intro-kanji { display: none; } /* text source for the glyph drawn in WebGL */
+.intro-skip { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 1;
+  display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .7rem;
+  font: 400 .74rem/1 var(--mono); color: var(--fg-soft); cursor: pointer;
+  background: rgba(10, 13, 18, .55); border: 1px solid rgba(187, 154, 247, .28);
+  opacity: 0; transition: opacity .3s ease, color .15s ease, border-color .15s ease; }
+.intro-skip kbd { font: inherit; color: var(--dim); border: 1px solid var(--line); padding: .15rem .35rem; }
+.intro-skip:hover { color: var(--fg); border-color: var(--purple); }
+@media (hover: none) { .intro-skip kbd { display: none; } } /* touch: tap anywhere skips */
 .intro-fx.show-skip .intro-skip { opacity: 1; }
-body.intro-lock { overflow: hidden; }
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+.banner.is-replayable { cursor: pointer; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .intro-fx { display: none !important; } }
 
 /* ---- background-music toggle ---- */
@@ -446,3 +457,9 @@ body.intro-lock { overflow: hidden; }
 .music-toggle.playing .bars { display: inline-flex; }
 .music-toggle[hidden] { display: none; }
 @media (max-width: 620px) { .music-toggle { right: 12px; bottom: 70px; width: 34px; height: 34px; } }
+
+/* ---- HTB "solved" badge screenshot at the top of a writeup ---- */
+figure.solved-badge { max-width: 300px; margin: .4rem auto 1.6rem; text-align: center; }
+figure.solved-badge img { border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 10px 34px rgba(0,0,0,.55); }
+figure.solved-badge figcaption { display: none; }

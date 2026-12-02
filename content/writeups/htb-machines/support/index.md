@@ -8,6 +8,8 @@ tags: ["active-directory", "htb-machine", "rbcd", "bloodhound", "privesc"]
 ---
 **Box:** Support &nbsp;·&nbsp; **OS:** Windows &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.230.181
 
+{{< figure src="solved.png" alt="HTB solved badge for Support" class="solved-badge" >}}
+
 Support is a short, clean lesson in two things that show up constantly in real AD environments: secrets smuggled inside "internal tools" .exe files, and misconfigured delegation rights discovered through BloodHound. No exploit-du-jour, just enumeration done properly.
 
 ## Recon

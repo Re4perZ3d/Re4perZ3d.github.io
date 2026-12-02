@@ -8,6 +8,8 @@ tags: ["htb-machine", "samba", "cve-2026-4480", "linux-privesc", "systemd", "lat
 ---
 **Box:** Abducted &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.129.191.240
 
+{{< figure src="solved.png" alt="HTB solved badge for Abducted" class="solved-badge" >}}
+
 Abducted is a chain where every link is a *configuration* decision, not a memory-corruption CVE. A print service built on an unescaped shell command, a backup password stored as reversible obfuscation, a share that forces operations to run as another user, and a systemd override directory a low-privilege group can write to. Each one is the kind of thing that ships in a real environment because it "works," and each one is a full step toward root.
 
 ## Recon
