@@ -1,5 +1,12 @@
 {{ define "main" }}
 
+<div class="intro-fx" id="introFx" hidden aria-hidden="true">
+  <canvas></canvas>
+  <div class="intro-slash"></div>
+  <p class="intro-kanji">闇</p>
+  <button type="button" class="intro-skip">skip (click / any key)</button>
+</div>
+
 <section class="hero" aria-label="Intro">
   <pre class="banner" aria-label="{{ site.Title }}">    ____       __ __                 _____  _____     __
    / __ \___  / // / ____  ___  ____/__  / |__  /____/ /

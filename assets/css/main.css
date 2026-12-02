@@ -395,3 +395,54 @@ body { background:
 .bg-wallpaper { transition: opacity .6s ease; }
 html.live-bg .bg-wallpaper { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .bg-live { display: none; } html.live-bg .bg-wallpaper { opacity: .72; } }
+
+/* ============ v9: catalog grid, intro effect, music toggle ============ */
+
+/* writeups catalog cards */
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.1rem; }
+.cat-card { display: flex; flex-direction: column; gap: .6rem; border: 1px solid var(--line); border-top: 3px solid var(--line);
+  background: var(--panel); padding: 1.1rem 1.2rem; color: var(--fg); transition: transform .15s ease, border-color .15s ease; }
+.cat-card:hover, .cat-card:focus-visible { transform: translateY(-3px); border-color: var(--cyan); text-decoration: none; color: var(--fg); }
+.cat-card.side-red { border-top-color: var(--red); } .cat-card.side-blue { border-top-color: var(--blue); }
+.cat-card.side-purple { border-top-color: var(--purple); } .cat-card.side-intel { border-top-color: var(--yellow); }
+.cat-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+.cat-card-top h3 { margin: 0; font-size: 1.02rem; }
+.cat-card-top h3::before { content: ""; }
+.cat-card-top time { color: var(--dim); font-size: .78rem; white-space: nowrap; }
+.cat-card-sum { margin: 0; color: var(--fg-soft); font-size: .88rem; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cat-card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: .5rem;
+  border-top: 1px dashed var(--line); font-size: .78rem; }
+.cat-tag { color: var(--dim); border: 1px solid var(--line); padding: .05rem .5rem; }
+.cat-more { color: var(--cyan); }
+.cat-card:hover .cat-more { color: var(--purple); }
+
+/* ---- Amaterasu black-flame + Yami Sukehiro dimension-slash intro ---- */
+.intro-fx { position: fixed; inset: 0; z-index: 999; background: #000; overflow: hidden; opacity: 1; }
+.intro-fx[hidden] { display: none; }
+.intro-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro-slash { position: absolute; inset: -30% -30%; background: #000;
+  clip-path: polygon(0 0, 0 0, 0 0, 0 0); will-change: clip-path; }
+.intro-kanji { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0;
+  color: #f7768e; font-size: clamp(2.2rem, 10vw, 6rem); letter-spacing: .25em; font-weight: 800;
+  text-shadow: 0 0 30px rgba(247,118,142,.85), 0 0 80px rgba(0,0,0,.9); opacity: 0; pointer-events: none;
+  font-family: var(--mono); }
+.intro-skip { position: absolute; bottom: 1.25rem; right: 1.5rem; color: var(--dim); font-size: .72rem;
+  border: 1px solid var(--line); padding: .3rem .7rem; background: rgba(10,13,18,.6); opacity: 0;
+  transition: opacity .3s ease; font-family: var(--mono); cursor: pointer; }
+.intro-fx.show-skip .intro-skip { opacity: 1; }
+body.intro-lock { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .intro-fx { display: none !important; } }
+
+/* ---- background-music toggle ---- */
+.music-toggle { position: fixed; right: 16px; bottom: 76px; z-index: 50; width: 38px; height: 38px;
+  border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 86%, transparent);
+  color: var(--dim); display: flex; align-items: center; justify-content: center; cursor: pointer;
+  backdrop-filter: blur(10px); box-shadow: 0 6px 24px rgba(0,0,0,.4); transition: color .14s, transform .14s, border-color .14s; }
+.music-toggle:hover { transform: translateY(-3px); color: var(--fg); }
+.music-toggle.playing { color: var(--green); border-color: var(--green); }
+.music-toggle svg { width: 18px; height: 18px; }
+.music-toggle .bars { display: none; }
+.music-toggle.playing .bars { display: inline-flex; }
+.music-toggle[hidden] { display: none; }
+@media (max-width: 620px) { .music-toggle { right: 12px; bottom: 70px; width: 34px; height: 34px; } }

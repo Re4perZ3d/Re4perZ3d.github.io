@@ -35,11 +35,17 @@
   </main>
   {{ partial "footer.html" . }}
   {{ partial "dock.html" . }}
+  <button type="button" class="music-toggle" id="musicToggle" aria-label="Toggle background music" aria-pressed="false" title="Play background music" hidden>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="ico-note"><path d="M9 3v10.55A4 4 0 1 0 11 17V7h5V3H9z"/></svg>
+  </button>
+  <audio id="bgm" src="{{ "audio/bgm.mp3" | relURL }}" loop preload="none"></audio>
   <script src="{{ "js/livebg.js" | relURL }}" defer></script>
   <script src="{{ "js/matrix.js" | relURL }}" defer></script>
   <script src="{{ "js/terminal.js" | relURL }}" defer></script>
   <script src="{{ "js/effects.js" | relURL }}" defer></script>
-  {{ if .IsHome }}<script src="{{ "js/hero.js" | relURL }}" defer></script>
+  <script src="{{ "js/music.js" | relURL }}" defer></script>
+  {{ if .IsHome }}<script src="{{ "js/intro.js" | relURL }}" defer></script>
+  <script src="{{ "js/hero.js" | relURL }}" defer></script>
   <script src="{{ "js/gallery.js" | relURL }}" defer></script>{{ end }}
   {{ block "scripts" . }}{{ end }}
 </body>

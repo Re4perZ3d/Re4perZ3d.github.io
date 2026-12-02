@@ -25,8 +25,22 @@
   <p class="empty">Empty directory. The first post lands here soon.</p>
   {{ end }}
 {{ else }}
-  {{ with .Pages }}
-  <ul class="ls">{{ range . }}{{ partial "row.html" . }}{{ end }}</ul>
+  {{ with .Pages.ByDate.Reverse }}
+  <div class="cat-grid">
+    {{ range . }}
+    <a class="cat-card side-{{ .Params.side | default "blue" }}" href="{{ .RelPermalink }}">
+      <div class="cat-card-top">
+        <h3>{{ .Title }}</h3>
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+      </div>
+      {{ with .Params.summary }}<p class="cat-card-sum">{{ . | truncate 140 }}</p>{{ else }}{{ with .Content }}<p class="cat-card-sum">{{ . | plainify | truncate 140 }}</p>{{ end }}{{ end }}
+      <div class="cat-card-foot">
+        {{ with .Params.tags }}<span class="cat-tag">{{ index . 0 }}</span>{{ end }}
+        <span class="cat-more">Read more &rarr;</span>
+      </div>
+    </a>
+    {{ end }}
+  </div>
   {{ else }}
   <p class="empty">Empty directory. The first post lands here soon.</p>
   {{ end }}

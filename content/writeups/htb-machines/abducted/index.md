@@ -126,7 +126,7 @@ The decoded password works for scott through reuse:
 ```bash
 su - scott
 cat ~/user.txt
-# ccab100dae3b0eabc05113a77c49a400
+# ccab1***************************
 ```
 
 ## Lateral movement — scott → marcus (wide links + force user)
@@ -199,7 +199,7 @@ ls -la /tmp/pwn
 # -rwsrwsrwx 1 root root 1446024 /tmp/pwn
 /tmp/pwn -p
 cat /root/root.txt
-# 69a4030cae6d1915adf336a612536c9c
+# 69a40***************************
 ```
 
 ## Rabbit holes

