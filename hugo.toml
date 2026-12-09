@@ -24,10 +24,6 @@ enableRobotsTXT = true
     pageRef = "/whoami"
     weight = 1
   [[menus.main]]
-    name = "~/writeups"
-    pageRef = "/writeups"
-    weight = 2
-  [[menus.main]]
     name = "~/articles"
     pageRef = "/articles"
     weight = 3

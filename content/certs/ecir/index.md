@@ -20,4 +20,4 @@ eCIR is INE's practical incident-response certification. Instead of multiple-cho
 
 ## Why it matters to my work
 
-This is the closest a certification gets to my actual day job. I triage and close alerts in a SOC every shift, and eCIR is the same muscle: take ambiguous evidence, figure out what really happened, and be able to defend the conclusion. It also sharpened the forensics side of writeups like my [Operation GhostVein](/writeups/operation-ghostvein/) piece.
+This is the closest a certification gets to my actual day job. I triage and close alerts in a SOC every shift, and eCIR is the same muscle: take ambiguous evidence, figure out what really happened, and be able to defend the conclusion. It also sharpened the forensics side of writeups like my Operation GhostVein piece.
