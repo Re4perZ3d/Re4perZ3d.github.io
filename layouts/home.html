@@ -143,13 +143,14 @@
 </section>
 
 <section id="latest" class="band reveal" aria-labelledby="latest-h">
-  <p class="cmd" id="latest-h"><span class="p-dim">$ </span>ls -lt ~/articles | head</p>
-  {{ $posts := where site.RegularPages "Section" "in" (slice "articles") }}
+  <p class="cmd" id="latest-h"><span class="p-dim">$ </span>ls -lt ~/writeups ~/articles | head</p>
+  {{ $posts := where site.RegularPages "Section" "in" (slice "writeups" "articles") }}
   {{ with first 6 $posts }}
   <ul class="ls">{{ range . }}{{ partial "row.html" . }}{{ end }}</ul>
   {{ else }}
   <p class="empty">Nothing here yet.</p>
   {{ end }}
+  <p class="band-link"><a href="{{ "/writeups/" | relURL }}">all writeups &rarr;</a></p>
 </section>
 
 
