@@ -2,8 +2,10 @@
 // in, then a dark-cloaked dimension slash cuts the screen in two and the halves
 // part to reveal the site.
 //
-// - Plays once per browser session (sessionStorage "introPlayed"); clicking the
-//   ASCII .banner replays it.
+// - Never plays automatically. It plays only when the visitor clicks the
+//   username/prompt in the topbar (#introTrigger, wired site-wide — see the
+//   bottom of this file for the homepage half and the small inline handler in
+//   nav.html's page for the cross-page half, via sessionStorage "introRequested").
 // - Any key, click or tap skips it. prefers-reduced-motion never sees it, and
 //   neither do browsers without WebGL (the page just shows normally).
 // - Fire, glyph, blade and the split are one WebGL fragment shader; embers and
@@ -27,8 +29,8 @@
 
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var played = false;
-  try { played = sessionStorage.getItem("introPlayed") === "1"; } catch (e) {}
+  var requested = false;
+  try { requested = sessionStorage.getItem("introRequested") === "1"; } catch (e) {}
 
   var glCanvas = fx.querySelector(".intro-gl") || fx.querySelector("canvas");
   var sparkCanvas = fx.querySelector(".intro-sparks");
@@ -757,7 +759,6 @@
     if (running || !initGL()) return false;
     running = true;
     revealed = false;
-    try { sessionStorage.setItem("introPlayed", "1"); } catch (e) {}
 
     fx.hidden = false;
     fx.style.pointerEvents = "";
@@ -842,16 +843,25 @@
     geo = geometry();
   });
 
-  if (played) bail();
-  else if (!run()) bail();
+  // Arriving here via a click on #introTrigger from another page: the click
+  // handler below (present on every page) couldn't run the effect itself
+  // (this script only loads on the homepage), so it left a flag instead.
+  // Consume it and play immediately — this *is* a user gesture (the browser
+  // treats the navigation it caused as one), so sound is allowed too.
+  if (requested) {
+    try { sessionStorage.removeItem("introRequested"); } catch (e) {}
+    if (!run()) bail();
+  } else {
+    bail(); // stay hidden until the visitor asks for it
+  }
 
-  // click the ASCII banner to replay. The click is a user gesture, so the
-  // replay can play sound even when the first, automatic run could not.
-  var banner = document.querySelector(".banner");
-  if (banner && (played || gl)) { // not offered where WebGL already failed
-    banner.classList.add("is-replayable");
-    banner.title = "Replay the intro";
-    banner.addEventListener("click", function () {
+  // the username/prompt in the topbar is the trigger. On the homepage itself
+  // a click here is a user gesture, so it can always play sound.
+  var trigger = document.getElementById("introTrigger");
+  if (trigger) {
+    trigger.classList.add("intro-trigger");
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault();
       if (running) return;
       if (audioInit() && A.ctx.state === "suspended") A.ctx.resume().catch(function () {});
       run();

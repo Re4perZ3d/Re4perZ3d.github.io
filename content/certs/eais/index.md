@@ -4,7 +4,7 @@ date: 2026-11-06
 side: "purple"
 issuer: "INE"
 issued: "November 2026"
-verify: "https://certs.ine.com/6c915cae-c9b0-422f-b341-78cf1253c4de#acc.7aYpTBkE"
+verify: "https://certs.ine.com/6c915cae-c9b0-422f-b341-78cf1253c4de?key=b62f97883392d775697e71f367b8456f1b0cf9146945fea70408ae46a32d4df9#acc.SUsTa2uH"
 summary: "A practical AI-security certification: attacking and defending LLM apps, RAG pipelines and autonomous agents — prompt injection, data leakage, agent abuse and the guardrails that stop them."
 tags: ["ai-security", "llm-security", "mitre-atlas", "certification"]
 ---

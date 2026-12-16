@@ -417,6 +417,23 @@ html.live-bg .bg-wallpaper { opacity: 0; }
 .cat-more { color: var(--cyan); }
 .cat-card:hover .cat-more { color: var(--purple); }
 
+/* box-card: HTB/VulnLab/Sherlock catalog cards — OS/platform icon + difficulty chip */
+.box-card .cat-card-top { align-items: center; }
+.box-icon { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 7px; font: 700 .72rem var(--mono); letter-spacing: .02em; border: 1px solid var(--line); }
+.box-icon.os-win { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); background: color-mix(in srgb, var(--blue) 10%, transparent); }
+.box-icon.os-linux { color: var(--yellow); border-color: color-mix(in srgb, var(--yellow) 45%, var(--line)); background: color-mix(in srgb, var(--yellow) 10%, transparent); }
+.box-icon.os-dfir { color: var(--purple); border-color: color-mix(in srgb, var(--purple) 45%, var(--line)); background: color-mix(in srgb, var(--purple) 10%, transparent); }
+.box-card-head { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.box-card-head h3 { line-height: 1.2; }
+.box-platform { font-size: .72rem; color: var(--dim); }
+.box-chips { display: flex; gap: .4rem; flex-wrap: wrap; }
+.box-chip { font-size: .72rem; border: 1px solid currentColor; border-radius: 3px; padding: .1rem .5rem; }
+.box-chip.diff-easy { color: var(--green); }
+.box-chip.diff-medium { color: var(--orange); }
+.box-chip.diff-hard { color: var(--red); }
+.box-chip.diff-insane { color: var(--purple); }
+
 /* ---- homepage intro: black flame -> dimension slash (static/js/intro.js) ---- */
 /* Black until the WebGL canvas paints (.is-live), then transparent so the cut can
    show the real page. The failsafe hides it if intro.js never takes over. */
@@ -441,7 +458,8 @@ html.live-bg .bg-wallpaper { opacity: 0; }
 @media (hover: none) { .intro-skip kbd { display: none; } } /* touch: tap anywhere skips */
 .intro-fx.show-skip .intro-skip { opacity: 1; }
 html.intro-lock, html.intro-lock body { overflow: hidden; }
-.banner.is-replayable { cursor: pointer; }
+.brand.intro-trigger { cursor: pointer; }
+.brand.intro-trigger:hover .p-user { color: var(--purple); }
 @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .intro-fx { display: none !important; } }
 
@@ -459,7 +477,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 @media (max-width: 620px) { .music-toggle { right: 12px; bottom: 70px; width: 34px; height: 34px; } }
 
 /* ---- HTB "solved" badge screenshot at the top of a writeup ---- */
-figure.solved-badge { max-width: 300px; margin: .4rem auto 1.6rem; text-align: center; }
-figure.solved-badge img { border: 1px solid var(--line); border-radius: 10px;
+figure.solved-badge { max-width: 560px; width: 100%; margin: .6rem auto 1.8rem; text-align: center; }
+figure.solved-badge img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px;
   box-shadow: 0 10px 34px rgba(0,0,0,.55); }
 figure.solved-badge figcaption { display: none; }
