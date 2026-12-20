@@ -9,6 +9,15 @@ tags: ["cti", "wazuh", "opencti", "shuffle", "soar", "automation"]
 
 **My part:** I designed the end-to-end workflow and deployed, configured and integrated the SOC stack: Wazuh, Shuffle and OpenCTI on Azure, the Wazuh to Shuffle alert forwarding, the Shuffle enrichment playbook and the OpenCTI connectors. The **CTI Portal dashboard** (Next.js) was developed by my teammate; its code is at [leeeyo/soc-dashboard](https://github.com/leeeyo/soc-dashboard).
 
+## Demo
+
+<video controls muted playsinline preload="none" poster="soc-demo-poster.jpg" width="1280" height="720" style="width:100%;height:auto">
+  <source src="soc-demo.mp4" type="video/mp4">
+  Your browser can't play this video. <a href="soc-demo.mp4">Download the demo (MP4)</a>.
+</video>
+
+90 seconds, recorded on the live lab: the phishing email, the fake CAPTCHA that runs Mimikatz, the Wazuh alert arriving in Shuffle, hash enrichment, triage in the CTI Portal and the AI-drafted incident report.
+
 ## The problem
 
 A SIEM alert on its own is a rule name, a host and a severity. Before an analyst can decide anything, they pivot by hand: copy the hash into VirusTotal, search the threat-intel platform, look up the ATT&CK technique, then write the incident up. In a small SOC that manual gathering, not the analysis, is what eats the time. The goal was to automate the alert-to-context path with open-source tools only, so the analyst starts from an enriched incident instead of a raw alert.
