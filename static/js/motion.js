@@ -20,3 +20,16 @@
     update();
   }
 })();
+
+// ---- 9. cursor spotlight on cards and rows ----
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+  var SEL = ".card, .proj, .cat-card, .row";
+  document.addEventListener("pointermove", function (e) {
+    var el = e.target.closest && e.target.closest(SEL);
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+})();

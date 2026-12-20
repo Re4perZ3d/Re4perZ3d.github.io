@@ -36,3 +36,14 @@
   transform-origin: 0 50%; transform: scaleX(var(--read, 0));
   background: linear-gradient(90deg, var(--purple), var(--cyan), var(--green));
   box-shadow: 0 0 10px rgba(125, 207, 255, .55); }
+
+/* ---- 9. cursor spotlight: a soft glow follows the pointer across cards and rows ---- */
+.card, .proj, .cat-card, .row { position: relative; isolation: isolate; }
+.card::after, .proj::after, .cat-card::after, .row::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--glow, rgba(125, 207, 255, .13)), transparent 70%);
+  transition: opacity .25s ease; }
+.card:hover::after, .proj:hover::after, .cat-card:hover::after, .row:hover::after { opacity: 1; }
+.side-red { --glow: rgba(247, 118, 142, .14); } .side-blue { --glow: rgba(122, 162, 247, .15); }
+.side-purple { --glow: rgba(187, 154, 247, .15); } .side-intel { --glow: rgba(224, 175, 104, .14); }
+.card:hover, .proj:hover, .cat-card:hover { box-shadow: 0 10px 30px -12px var(--glow, rgba(125, 207, 255, .3)); }
