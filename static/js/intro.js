@@ -3,9 +3,7 @@
 // part to reveal the site.
 //
 // - Never plays automatically. It plays only when the visitor clicks the
-//   username/prompt in the topbar (#introTrigger, wired site-wide — see the
-//   bottom of this file for the homepage half and the small inline handler in
-//   nav.html's page for the cross-page half, via sessionStorage "introRequested").
+//   ASCII .banner in the hero section (homepage only).
 // - Any key, click or tap skips it. prefers-reduced-motion never sees it, and
 //   neither do browsers without WebGL (the page just shows normally).
 // - Fire, glyph, blade and the split are one WebGL fragment shader; embers and
@@ -29,8 +27,6 @@
 
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var requested = false;
-  try { requested = sessionStorage.getItem("introRequested") === "1"; } catch (e) {}
 
   var glCanvas = fx.querySelector(".intro-gl") || fx.querySelector("canvas");
   var sparkCanvas = fx.querySelector(".intro-sparks");
@@ -843,28 +839,29 @@
     geo = geometry();
   });
 
-  // Arriving here via a click on #introTrigger from another page: the click
-  // handler below (present on every page) couldn't run the effect itself
-  // (this script only loads on the homepage), so it left a flag instead.
-  // Consume it and play immediately — this *is* a user gesture (the browser
-  // treats the navigation it caused as one), so sound is allowed too.
-  if (requested) {
-    try { sessionStorage.removeItem("introRequested"); } catch (e) {}
-    if (!run()) bail();
-  } else {
-    bail(); // stay hidden until the visitor asks for it
-  }
+  bail(); // stay hidden until the visitor clicks the banner
 
-  // the username/prompt in the topbar is the trigger. On the homepage itself
-  // a click here is a user gesture, so it can always play sound.
-  var trigger = document.getElementById("introTrigger");
-  if (trigger) {
-    trigger.classList.add("intro-trigger");
-    trigger.addEventListener("click", function (e) {
-      e.preventDefault();
+  // the ASCII banner is the trigger. A click here is a user gesture, so sound
+  // is always allowed, even on a cold first visit.
+  var banner = document.querySelector(".banner");
+  if (banner) {
+    banner.classList.add("is-replayable");
+    banner.title = "Play intro";
+    // keyboard users get the same trigger: focusable, announced as a button,
+    // and activated with Enter or Space like a native one
+    banner.tabIndex = 0;
+    banner.setAttribute("role", "button");
+    banner.setAttribute("aria-label", (banner.getAttribute("aria-label") || "Banner") + ", play intro");
+    var start = function () {
       if (running) return;
       if (audioInit() && A.ctx.state === "suspended") A.ctx.resume().catch(function () {});
       run();
+    };
+    banner.addEventListener("click", start);
+    banner.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); // Space would otherwise scroll the page
+      start();
     });
   }
 })();

@@ -29,13 +29,6 @@
   <div class="page-veil" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   {{ partial "nav.html" . }}
-  {{/* The intro only exists/plays on the homepage. Clicking the username/prompt
-       from any other page should still trigger it: let the link navigate to
-       "/" as normal, but drop a flag first so home.html's pre-paint script and
-       intro.js (loaded there) know to play it on arrival. On the homepage
-       itself intro.js wires its own handler that intercepts the click
-       directly, so this one steps aside. */}}
-  <script>try{if(!document.getElementById("introFx")){var t=document.getElementById("introTrigger");if(t)t.addEventListener("click",function(){try{sessionStorage.setItem("introRequested","1")}catch(e){}})}}catch(e){}</script>
   {{ partial "terminal.html" . }}
   <main id="main">
     {{ block "main" . }}{{ end }}
