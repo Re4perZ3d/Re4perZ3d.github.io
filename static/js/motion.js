@@ -81,15 +81,18 @@
         btn.classList.add("done");
         setTimeout(function () { btn.textContent = "copy"; btn.classList.remove("done"); }, 1600);
       };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      } else {
+      var legacy = function () {
         var ta = document.createElement("textarea");
         ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
         document.body.removeChild(ta);
-      }
+        if (ok) done();
+        else { btn.textContent = "copy failed"; setTimeout(function () { btn.textContent = "copy"; }, 1800); }
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy);
+      else legacy();
     });
     host.appendChild(btn);
   });
