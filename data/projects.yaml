@@ -1,10 +1,10 @@
 # Featured projects shown on the home page
-- title: "Defensy — AI-assisted vulnerability validation & purple team"
+- title: "Defensy: proving whether a CVE actually affects you"
   slug: "vuln-validation-pipeline"
   role: "Supervisor (encadrant)"
   year: "2026"
   side: "purple"
-  blurb: "An autonomous pipeline that takes a CVE all the way to an evidence-based verdict: exact asset matching, reachability analysis, controlled exploitation in an isolated lab, and Wazuh detection validation — every trust boundary gated by human approval."
+  blurb: "Internship project I supervised: a pipeline that matches fresh CVEs to the exact software a target runs, has one LLM agent check whether the vulnerable code is reachable and another prove it with a real exploit in a sandbox, behind a human approval gate. Two RCEs verified; one \"vulnerable\" match correctly ruled not exploitable."
   stack: ["NVD", "CISA KEV", "OSV.dev", "Gemini", "OpenAI", "Wazuh", "Python"]
 
 - title: "Improving Threat Intelligence in a SOC"
@@ -12,6 +12,6 @@
   role: "Final-year project (ANCS)"
   year: "2025"
   side: "intel"
-  blurb: "An open-source SOC that automates the path from alert to context: Wazuh detects, Shuffle orchestrates, OpenCTI enriches from OTX and VirusTotal, and a local Mistral 7B writes the incident report — all surfaced in a custom Next.js dashboard I built."
+  blurb: "An open-source SOC that automates the path from alert to context: Wazuh detects, Shuffle orchestrates, OpenCTI enriches from OTX and VirusTotal, and a local Mistral 7B writes the incident report — all surfaced in a Next.js dashboard built by my teammate."
   stack: ["Wazuh", "Shuffle", "OpenCTI", "Mistral 7B", "FastAPI", "Next.js"]
   repo: ""
