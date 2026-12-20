@@ -1,0 +1,6 @@
+{{- /* Overrides Hugo's built-in figure so images go through the same resize/WebP/lazy pipeline as markdown images. */ -}}
+{{- $alt := .Get "alt" | default (.Get "caption") | default "" | plainify -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- partial "content-img.html" (dict "page" .Page "src" (.Get "src") "alt" $alt "title" (.Get "title") "link" (not (.Get "class")) "eager" (in (.Get "class" | default "") "solved-badge")) -}}
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end -}}
+</figure>

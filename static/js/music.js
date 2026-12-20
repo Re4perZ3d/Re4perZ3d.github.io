@@ -1,15 +1,12 @@
 // Background-music toggle: off by default, remembers the viewer's choice.
-// The button only appears if static/audio/bgm.mp3 actually exists (checked
-// with a lightweight HEAD request) so it never shows a broken control.
+// baseof.html only renders the button, the <audio> and this script when
+// static/audio/bgm.mp3 exists at build time, so no request is made otherwise.
 (function () {
   var btn = document.getElementById("musicToggle");
   var audio = document.getElementById("bgm");
   if (!btn || !audio) return;
 
-  fetch(audio.currentSrc || audio.src, { method: "HEAD" }).then(function (res) {
-    if (!res.ok) return;
-    btn.hidden = false;
-
+  {
     var wantsPlaying = false;
     try { wantsPlaying = localStorage.getItem("bgmPlaying") === "1"; } catch (e) {}
 
@@ -37,5 +34,5 @@
       audio.volume = 0.35;
       audio.play().then(function () { setState(true); }).catch(function () { setState(false); });
     }
-  }).catch(function () { /* no audio file yet — keep the button hidden */ });
+  }
 })();

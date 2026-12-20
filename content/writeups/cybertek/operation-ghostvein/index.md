@@ -67,7 +67,7 @@ The first step was verifying the provided evidence archive.
 sha256sum GhostVein-IR-Collection.zip
 ```
 
-![image.png](screenshots/image.png)
+![Investigation evidence for Evidence Integrity](screenshots/image.png)
 
 Result:
 
@@ -96,7 +96,7 @@ server1/var/log/ofbiz/ofbiz.log
 server1/var/log/apache2/access.log
 ```
 
-![Screenshot_26.png](screenshots/Screenshot_26.png)
+![Investigation evidence for Initial Access - Apache OFBiz (1 of 2)](screenshots/Screenshot_26.png)
 
 The server was running **Apache OFBiz 18.12.14**, and the logs showed activity targeting:
 
@@ -110,7 +110,7 @@ This behavior matched exploitation of:
 CVE-2024-38856
 ```
 
-![Screenshot_27.png](screenshots/Screenshot_27.png)
+![Investigation evidence for Initial Access - Apache OFBiz (2 of 2)](screenshots/Screenshot_27.png)
 
 Flag:
 
@@ -124,7 +124,7 @@ CyberTEK{CVE-2024-38856}
 
 The first attacker request was found in the Apache access logs.
 
-![Screenshot_28.png](screenshots/Screenshot_28.png)
+![Investigation evidence for First Contact Timestamp](screenshots/Screenshot_28.png)
 
 The first relevant timestamp was:
 
@@ -146,7 +146,7 @@ The attacker exploited a public-facing application.
 
 This maps to:
 
-![Screenshot_29.png](screenshots/Screenshot_29.png)
+![Investigation evidence for MITRE Initial Access](screenshots/Screenshot_29.png)
 
 Flag:
 
@@ -166,7 +166,7 @@ The discovered webshell was:
 health.jsp
 ```
 
-![Screenshot_30.png](screenshots/Screenshot_30.png)
+![Investigation evidence for Webshell Discovery](screenshots/Screenshot_30.png)
 
 Flag:
 
@@ -180,7 +180,7 @@ CyberTEK{health.jsp}
 
 The reverse shell callback was identified in the PCAP and correlated with host logs.
 
-![Screenshot_30.png](screenshots/Screenshot_30.png)
+![Investigation evidence for Reverse Shell Timestamp](screenshots/Screenshot_30.png)
 
 The reverse shell occurred during:
 
@@ -202,7 +202,7 @@ The attacker executed commands through a shell/webshell interface.
 
 This maps to:
 
-![Screenshot_31.png](screenshots/Screenshot_31.png)
+![Investigation evidence for MITRE Execution](screenshots/Screenshot_31.png)
 
 Flag:
 
@@ -222,7 +222,7 @@ Path:
 server1/opt/.ghostvein/monitor
 ```
 
-![Screenshot_33.png](screenshots/Screenshot_33.png)
+![Investigation evidence for Malware Binary Hash](screenshots/Screenshot_33.png)
 
 Flag:
 
@@ -236,9 +236,9 @@ CyberTEK{313cde2b5085e32f84d2167f3671c0f7234d0402251aa034d7da4e55d2fe412e}
 
 The `monitor` binary was identified as a PyInstaller-packed payload. To analyze the packed malware, I used `pyinstxtractor`, a tool designed to unpack PyInstaller executables and recover the embedded Python bytecode.
 
-![Screenshot_35.png](screenshots/Screenshot_35.png)
+![Investigation evidence for PyInstaller Malware Analysis (1 of 3)](screenshots/Screenshot_35.png)
 
-![Screenshot_32.png](screenshots/Screenshot_32.png)
+![Investigation evidence for PyInstaller Malware Analysis (2 of 3)](screenshots/Screenshot_32.png)
 
 The recovered Python filename was:
 
@@ -246,7 +246,7 @@ The recovered Python filename was:
 implant.py
 ```
 
-![Screenshot_34.png](screenshots/Screenshot_34.png)
+![Investigation evidence for PyInstaller Malware Analysis (3 of 3)](screenshots/Screenshot_34.png)
 
 Flag:
 
@@ -260,7 +260,7 @@ CyberTEK{implant.py}
 
 After extracting the PyInstaller archive, I used a Python bytecode decompiler to recover the embedded script.
 
-![Screenshot_36.png](screenshots/Screenshot_36.png)
+![Investigation evidence for C2 Configuration (1 of 4)](screenshots/Screenshot_36.png)
 
 This produced a readable version of the malware, revealing an obfuscated Python payload:
 
@@ -301,9 +301,9 @@ To recover the original script, I used CyberChef to iteratively decode the paylo
 2. Apply Base64 Decode
 3. Apply Zlib Inflate
 
-![Screenshot_37.png](screenshots/Screenshot_37.png)
+![Investigation evidence for C2 Configuration (2 of 4)](screenshots/Screenshot_37.png)
 
-![Screenshot_38.png](screenshots/Screenshot_38.png)
+![Investigation evidence for C2 Configuration (3 of 4)](screenshots/Screenshot_38.png)
 
 The Original malicious script
 
@@ -378,7 +378,7 @@ if __name__ == "__main__":
 
 After decoding, the original malware logic is revealed, including a1:
 
-![Screenshot_39.png](screenshots/Screenshot_39.png)
+![Investigation evidence for C2 Configuration (4 of 4)](screenshots/Screenshot_39.png)
 
 - C2 server:
 
@@ -410,7 +410,7 @@ CyberTEK{192.168.10.37:4444}
 
 The implant also contained a hardcoded exfiltration authentication value.
 
-![image.png](screenshots/image%201.png)
+![Investigation evidence for Exfiltration Password](screenshots/image%201.png)
 
 Decoded password:
 
@@ -430,7 +430,7 @@ CyberTEK{B@mb00_S47e9!!}
 
 A shellcode blob was found alongside the implant.
 
-![Screenshot_41.png](screenshots/Screenshot_41.png)
+![Investigation evidence for Shellcode Encoder (1 of 2)](screenshots/Screenshot_41.png)
 
 Output:
 
@@ -452,7 +452,7 @@ is a well-known signature of the Metasploit polymorphic encoder.
 
 To validate this hypothesis, I searched for:
 
-![Screenshot_40.png](screenshots/Screenshot_40.png)
+![Investigation evidence for Shellcode Encoder (2 of 2)](screenshots/Screenshot_40.png)
 
 The results confirm that the most widely used encoder in Metasploit is:
 
@@ -472,9 +472,9 @@ CyberTEK{x86/shikata_ga_nai}
 
 A suspicious PAM module was introduced during the privilege escalation stage.
 
-![Screenshot_42.png](screenshots/Screenshot_42.png)
+![Investigation evidence for PAM Privilege Escalation Clue (1 of 2)](screenshots/Screenshot_42.png)
 
-![Screenshot_43.png](screenshots/Screenshot_43.png)
+![Investigation evidence for PAM Privilege Escalation Clue (2 of 2)](screenshots/Screenshot_43.png)
 
 Relevant artifacts:
 
@@ -502,7 +502,7 @@ CyberTEK{pam_ghostvein.so}
 
 The evidence linked the PAM privilege escalation stage to:
 
-![Screenshot_44.png](screenshots/Screenshot_44.png)
+![Investigation evidence for Privilege Escalation CVE](screenshots/Screenshot_44.png)
 
 Flag:
 
@@ -518,7 +518,7 @@ The attacker modified PAM authentication behavior.
 
 This maps to:
 
-![Screenshot_45.png](screenshots/Screenshot_45.png)
+![Investigation evidence for MITRE Privilege Escalation](screenshots/Screenshot_45.png)
 
 Flag:
 
@@ -532,7 +532,7 @@ CyberTEK{T1556.003}
 
 The attacker planted an SSH key for root access
 
-![Screenshot_46.png](screenshots/Screenshot_46.png)
+![Investigation evidence for SSH Backdoor Key](screenshots/Screenshot_46.png)
 
 Suspicious key comment:
 
@@ -552,7 +552,7 @@ CyberTEK{venomscript@c2.ghostvein.xyz}
 
 A malicious systemd service was installed for persistence.
 
-![Screenshot_47.png](screenshots/Screenshot_47.png)
+![Investigation evidence for Malicious Systemd Service](screenshots/Screenshot_47.png)
 
 Service name:
 
@@ -572,7 +572,7 @@ CyberTEK{ghostvein-sync}
 
 The attacker created a cron job to keep the implant running.
 
-![Screenshot_48.png](screenshots/Screenshot_48.png)
+![Investigation evidence for Cron Persistence](screenshots/Screenshot_48.png)
 
 Cron schedule:
 
@@ -598,7 +598,7 @@ CyberTEK{*/5_*_*_*_*}
 
 Persistence through cron maps to:
 
-![Screenshot_49.png](screenshots/Screenshot_49.png)
+![Investigation evidence for MITRE Persistence](screenshots/Screenshot_49.png)
 
 Flag:
 
@@ -612,7 +612,7 @@ CyberTEK{T1053.003}
 
 The attacker accessed credential material, and the investigation included `/etc/passwd` and `/etc/shadow`.
 
-![Screenshot_51.png](screenshots/Screenshot_51.png)
+![Investigation evidence for Shadow Hash Cracking](screenshots/Screenshot_51.png)
 
 Flag:
 
@@ -626,7 +626,7 @@ CyberTEK{manchestercity}
 
 The attacker found credentials for lateral movement in an Ansible inventory file.
 
-![Screenshot_50.png](screenshots/Screenshot_50.png)
+![Investigation evidence for Pivot Credentials](screenshots/Screenshot_50.png)
 
 Flag:
 
@@ -640,7 +640,7 @@ CyberTEK{ansible_inventory.ini_dbadmin}
 
 The lateral movement destination was found in host evidence and PCAP traffic.
 
-![Screenshot_55.png](screenshots/Screenshot_55.png)
+![Investigation evidence for Pivot Destination](screenshots/Screenshot_55.png)
 
 Pivot destination:
 
@@ -662,7 +662,7 @@ The attacker moved laterally using SSH.
 
 This maps to:
 
-![Screenshot_52.png](screenshots/Screenshot_52.png)
+![Investigation evidence for MITRE Lateral Movement](screenshots/Screenshot_52.png)
 
 Flag:
 
@@ -676,7 +676,7 @@ CyberTEK{T1021.004}
 
 After reaching Server 2, the attacker interacted with PostgreSQL.
 
-![Screenshot_53.png](screenshots/Screenshot_53.png)
+![Investigation evidence for Database Targeted](screenshots/Screenshot_53.png)
 
 Targeted database:
 
@@ -696,7 +696,7 @@ CyberTEK{patients_prod}
 
 DNS-style traffic was used for exfiltration.
 
-![Screenshot_54.png](screenshots/Screenshot_54.png)
+![Investigation evidence for DNS Tunnel Domain](screenshots/Screenshot_54.png)
 
 Domain suffix:
 
@@ -716,9 +716,9 @@ CyberTEK{ghostvein.xyz}
 
 The DNS query labels contained hex-encoded data.
 
-![Screenshot_56.png](screenshots/Screenshot_56.png)
+![Investigation evidence for DNS Exfiltration Decoding (1 of 2)](screenshots/Screenshot_56.png)
 
-![Screenshot_57.png](screenshots/Screenshot_57.png)
+![Investigation evidence for DNS Exfiltration Decoding (2 of 2)](screenshots/Screenshot_57.png)
 
 Decoded data:
 
@@ -740,7 +740,7 @@ The attacker exfiltrated data over DNS.
 
 This maps to:
 
-![Screenshot_58.png](screenshots/Screenshot_58.png)
+![Investigation evidence for MITRE Exfiltration](screenshots/Screenshot_58.png)
 
 Flag:
 

@@ -20,4 +20,4 @@ CRTP is a practical Active Directory certification. Everything happens inside a 
 
 ## Why it matters to my work
 
-I work in a SOC, so the most valuable part was seeing each attack from both sides: how it is executed, then which Windows events and telemetry it produces. That is the attack → detect loop I try to practise, and it is the idea behind my [Active Directory cheat sheet](/cheatsheets/active-directory/).
+I work in a SOC, so the most valuable part was seeing each attack from both sides: how it is executed, then which Windows events and telemetry it produces. That is the attack → detect loop I try to practise, and it is the idea behind my Active Directory cheat sheet.

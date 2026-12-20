@@ -1,0 +1,31 @@
+{{- /*
+  Shared by the markdown image hook and the figure shortcode. Serves content
+  screenshots as resized WebP (max 1200px wide) with explicit width/height
+  and lazy loading. When link is true the image opens the full-size original
+  so terminal output stays readable. Filename-only alt text
+  (e.g. "Screenshot_30.png") is replaced with a page-specific description.
+  Params: page, src, alt, title, link (bool), eager (bool, for above-the-fold images).
+*/ -}}
+{{- $page := .page -}}
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- if or (eq $alt "") (findRE `(?i)^(image|screenshot)[_ -]?\d*(\.(png|jpe?g|gif|webp))?$|\.(png|jpe?g|gif|webp)$` $alt) -}}
+  {{- $alt = printf "Screenshot from %s" $page.Title -}}
+{{- end -}}
+{{- $title := .title | default "" -}}
+{{- $u := urls.Parse $src -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with $page.Resources.Get $path -}}{{- $img = . -}}
+  {{- else -}}{{- with resources.Get (strings.TrimPrefix "/" $path) -}}{{- $img = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $img (eq $img.ResourceType "image") (in (slice "png" "jpeg") $img.MediaType.SubType) -}}
+  {{- $out := cond (gt $img.Width 1200) ($img.Resize "1200x webp q82") ($img.Process "webp q82") -}}
+  {{- if .link }}<a class="img-link" href="{{ $img.RelPermalink }}" target="_blank" rel="noopener" aria-label="Open full-size image: {{ $alt }}">{{ end -}}
+  <img src="{{ $out.RelPermalink }}" width="{{ $out.Width }}" height="{{ $out.Height }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+  {{- if .link }}</a>{{ end -}}
+{{- else -}}
+  <img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ $src | safeURL }}{{ end }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $img }}{{ if eq .ResourceType "image" }}{{ with .Width }} width="{{ . }}"{{ end }}{{ end }}{{ end }} loading="lazy" decoding="async">
+{{- end -}}
