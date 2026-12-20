@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if(!("onpagereveal" in window))document.documentElement.classList.add("no-vt")</script>
   <title>{{ if .IsHome }}{{ site.Title }} | {{ site.Params.name }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   {{- $desc := "" -}}
   {{- with .Params.summary }}{{ $desc = . | plainify }}{{ else }}{{ with .Description }}{{ $desc = . }}{{ else }}{{ if and .IsPage .Summary }}{{ $desc = .Summary | plainify | htmlUnescape }}{{ else }}{{ $desc = site.Params.description }}{{ end }}{{ end }}{{ end -}}
@@ -38,7 +39,7 @@
   <link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
   <link rel="preload" href="{{ "fonts/jetbrains-mono-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/jetbrains-mono-extrabold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  {{ with slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/main.css" | minify | fingerprint }}
+  {{ with slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") (resources.Get "css/motion.css") | resources.Concat "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
@@ -53,7 +54,6 @@
   <div class="bg-overlay" aria-hidden="true"></div>
   <canvas class="matrix" id="matrix" aria-hidden="true"></canvas>
   <div class="scanlines" aria-hidden="true"></div>
-  <div class="page-veil" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   {{ partial "nav.html" . }}
   {{ partial "terminal.html" . }}
@@ -73,6 +73,7 @@
   <script src="{{ "js/matrix.js" | relURL }}" defer></script>
   <script src="{{ "js/terminal.js" | relURL }}" defer></script>
   <script src="{{ "js/effects.js" | relURL }}" defer></script>
+  <script src="{{ "js/motion.js" | relURL }}" defer></script>
   {{ if $bgm }}<script src="{{ "js/music.js" | relURL }}" defer></script>{{ end }}
   {{ if .IsHome }}<script src="{{ "js/intro.js" | relURL }}" defer></script>
   <script src="{{ "js/hero.js" | relURL }}" defer></script>
