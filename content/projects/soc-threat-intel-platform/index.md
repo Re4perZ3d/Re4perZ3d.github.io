@@ -21,7 +21,7 @@ A SIEM alert on its own is a rule name, a host and a severity. Before an analyst
 2. **Forward.** Wazuh's integration block pushes every alert of level 8 or above to a Shuffle webhook as JSON.
 3. **Extract (Shuffle).** The playbook parses the alert and pulls out the IOCs: file hashes, URLs, IPs.
 4. **Enrich (VirusTotal and OpenCTI).** Shuffle queries VirusTotal for the hash verdict and OpenCTI's GraphQL API for linked threat actors, campaigns and ATT&CK techniques. OpenCTI is fed by the AlienVault OTX, MITRE ATT&CK, CVE and VirusTotal connectors.
-5. **Report (local Mistral 7B).** The enriched incident is turned into a prompt and sent to a locally hosted Mistral 7B (GGUF, served by FastAPI and llama-cpp-python), so incident data never leaves the organisation.
+5. **Report (local Mistral 7B).** The enriched incident is turned into a prompt and sent to a locally hosted Mistral 7B (GGUF, served by FastAPI and llama-cpp-python), so the incident write-up is generated without sending incident details to an external AI API. (The hash lookups in step 4 do go to VirusTotal.)
 6. **Present (CTI Portal).** Alerts, the threat timeline and the AI reports are shown in the dashboard.
 
 **Deployment** was hybrid: Wazuh (manager, indexer, dashboard), Shuffle and OpenCTI (with Elasticsearch, RabbitMQ and MinIO) on Azure VMs, mostly in Docker; the monitored Windows endpoint, the dashboard and the LLM ran locally, the LLM on a GPU machine.
