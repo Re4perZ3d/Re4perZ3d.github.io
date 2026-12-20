@@ -52,3 +52,13 @@
 .rv { opacity: 0; transform: translateY(18px); }
 .rv.rv-in { opacity: 1; transform: none;
   transition: opacity .5s ease var(--rv-d, 0ms), transform .55s cubic-bezier(.2, .8, .2, 1) var(--rv-d, 0ms); }
+
+/* ---- 11. copy button on code blocks ---- */
+.code-wrap { position: relative; }
+.code-copy { position: absolute; top: .45rem; right: .45rem; z-index: 2; font: inherit; font-size: .75rem; line-height: 1;
+  padding: .35rem .55rem; color: var(--fg-soft); background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 1px solid var(--line); cursor: pointer; opacity: 0; transition: opacity .15s ease, color .15s ease, border-color .15s ease; }
+.code-wrap:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
+.code-copy:hover { color: var(--green); border-color: var(--green); }
+.code-copy.done { opacity: 1; color: var(--green); border-color: var(--green); }
+@media (hover: none) { .code-copy { opacity: .85; } }
