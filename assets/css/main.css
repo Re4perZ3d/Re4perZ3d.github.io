@@ -385,13 +385,6 @@ body { background:
 @media (max-width: 620px) { .dock { gap: .1rem; padding: .35rem; } .dock-i { width: 34px; height: 34px; } }
 .band-link .htb-ico { width: 1.05em; height: 1.05em; vertical-align: -.16em; margin: 0 .15rem 0 0; }
 
-/* ---- page-switch veil (safe: always ends transparent, pointer-events none) ---- */
-.page-veil { position: fixed; inset: 0; z-index: 9; pointer-events: none; background: var(--bg); animation: veilOut .45s ease forwards; }
-.page-veil::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--green), transparent); box-shadow: 0 0 20px 5px rgba(158,206,106,.45); animation: veilScan .5s ease-out forwards; }
-@keyframes veilOut { 0% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes veilScan { 0% { top: 0; opacity: 0; } 25% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .page-veil { display: none; } }
-
 /* ---- sparse red/purple embers inside the spotlight ---- */
 .ember-field { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .ember { position: fixed; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; opacity: 0; will-change: transform, opacity; animation: emberFloat var(--dur,4s) ease-out forwards; }

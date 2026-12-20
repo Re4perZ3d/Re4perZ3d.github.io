@@ -1,0 +1,26 @@
+/* ==== Motion layer: page transitions and small interactive effects ==== */
+
+/* ---- 6. page switch: cross-document view transitions ----
+   The background, top bar and dock stay put; only the page content swaps,
+   leaving upward through a quick blur and arriving from below.
+   Browsers without cross-document transitions (html.no-vt) get a light
+   fade-in of the content instead. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .topbar { view-transition-name: topbar; }
+  .dock { view-transition-name: dock; }
+  main { view-transition-name: page; }
+
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-group(topbar), ::view-transition-group(dock) { animation-duration: .25s; }
+  ::view-transition-group(page) { animation: none; }
+  ::view-transition-old(page) { animation: vt-page-out .2s ease-in both; }
+  ::view-transition-new(page) { animation: vt-page-in .45s cubic-bezier(.2, .8, .2, 1) .06s both; }
+
+  html.no-vt main { animation: vt-page-in .45s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes vt-page-out { to { opacity: 0; transform: translateY(-10px); filter: blur(5px); } }
+@keyframes vt-page-in {
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px) saturate(1.6); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
