@@ -847,10 +847,21 @@
   if (banner) {
     banner.classList.add("is-replayable");
     banner.title = "Play intro";
-    banner.addEventListener("click", function () {
+    // keyboard users get the same trigger: focusable, announced as a button,
+    // and activated with Enter or Space like a native one
+    banner.tabIndex = 0;
+    banner.setAttribute("role", "button");
+    banner.setAttribute("aria-label", (banner.getAttribute("aria-label") || "Banner") + ", play intro");
+    var start = function () {
       if (running) return;
       if (audioInit() && A.ctx.state === "suspended") A.ctx.resume().catch(function () {});
       run();
+    };
+    banner.addEventListener("click", start);
+    banner.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); // Space would otherwise scroll the page
+      start();
     });
   }
 })();
