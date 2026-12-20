@@ -47,3 +47,8 @@
 .side-red { --glow: rgba(247, 118, 142, .14); } .side-blue { --glow: rgba(122, 162, 247, .15); }
 .side-purple { --glow: rgba(187, 154, 247, .15); } .side-intel { --glow: rgba(224, 175, 104, .14); }
 .card:hover, .proj:hover, .cat-card:hover { box-shadow: 0 10px 30px -12px var(--glow, rgba(125, 207, 255, .3)); }
+
+/* ---- 10. scroll reveal: cards and rows below the fold rise in as you reach them ---- */
+.rv { opacity: 0; transform: translateY(18px); }
+.rv.rv-in { opacity: 1; transform: none;
+  transition: opacity .5s ease var(--rv-d, 0ms), transform .55s cubic-bezier(.2, .8, .2, 1) var(--rv-d, 0ms); }

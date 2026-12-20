@@ -33,3 +33,27 @@
     el.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
 })();
+
+// ---- 10. scroll reveal for cards and rows below the fold ----
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var items = document.querySelectorAll("main .card, main .proj, main .cat-card, main .row, main .exp, main .shot");
+  if (!items.length) return;
+  var vh = window.innerHeight;
+  var io = new IntersectionObserver(function (entries) {
+    var i = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      el.style.setProperty("--rv-d", Math.min(i++ * 70, 420) + "ms");
+      el.classList.add("rv-in");
+      // hand the element back to its own hover transitions once it has landed
+      setTimeout(function () { el.classList.remove("rv", "rv-in"); el.style.removeProperty("--rv-d"); }, 1100);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  items.forEach(function (el) {
+    if (el.getBoundingClientRect().top > vh) { el.classList.add("rv"); io.observe(el); }
+  });
+})();
