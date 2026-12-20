@@ -458,8 +458,7 @@ html.live-bg .bg-wallpaper { opacity: 0; }
 @media (hover: none) { .intro-skip kbd { display: none; } } /* touch: tap anywhere skips */
 .intro-fx.show-skip .intro-skip { opacity: 1; }
 html.intro-lock, html.intro-lock body { overflow: hidden; }
-.brand.intro-trigger { cursor: pointer; }
-.brand.intro-trigger:hover .p-user { color: var(--purple); }
+.banner.is-replayable { cursor: pointer; }
 @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .intro-fx { display: none !important; } }
 
