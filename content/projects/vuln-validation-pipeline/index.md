@@ -5,7 +5,7 @@ side: "purple"
 summary: "A supervised internship project: a pipeline that takes a fresh CVE, matches it to the exact software a target runs, has one LLM agent check whether the vulnerable code is reachable and another prove it with a real exploit in a sandbox, all behind a human approval gate. Two RCEs verified, and one 'vulnerable' match correctly ruled not exploitable."
 tags: ["purple-team", "vulnerability-management", "ai-agents", "wazuh", "supervision"]
 ---
-**Summer internship project at Defensy, 2025–2026.** Built by two INSAT students, **Mohamed Aziz Haddadi** (software engineering) and **Baha Eddine Yahyaoui** (networks and telecom). Academic supervisor: Sofiene Ouni.
+**Summer internship project at Defensy, 2025–2026.** Built by two INSAT engineering students (software engineering, and networks and telecom).
 
 **My part:** I was their company supervisor (encadrant en entreprise) at Defensy, giving technical guidance and reviews throughout. The design, the code and the report are the students' work; this page is my summary of it.
 
