@@ -106,9 +106,10 @@
     {{ $imgs := resources.Match "img/ctf/*" }}
     {{ if $imgs }}
       {{ range $imgs }}
-        {{ $thumb := .Resize "700x q82" }}
+        {{ $thumb := .Resize "700x webp q80" }}
+        {{ $full := cond (gt .Width 1600) (.Resize "1600x webp q82") (.Process "webp q82") }}
         {{ $cap := index hugo.Data.gallery (path.Base .Name) }}
-        <figure class="shot"><a href="{{ .RelPermalink }}" data-full aria-label="Open image"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ with $cap }}{{ . }}{{ else }}CTF photo{{ end }}" loading="lazy"></a>{{ with $cap }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+        <figure class="shot"><a href="{{ $full.RelPermalink }}" data-full aria-label="Open image"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ with $cap }}{{ . }}{{ else }}CTF photo{{ end }}" loading="lazy" decoding="async"></a>{{ with $cap }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
       {{ end }}
     {{ else }}
       <figure class="shot placeholder"><figcaption>No photos yet<br><span class="ph-hint">drop images into assets/img/ctf/</span></figcaption></figure>

@@ -14,7 +14,7 @@
   {{ if $imgs }}
   <div class="cert-figs">
     {{ range $imgs }}
-    {{ $thumb := .Resize "1100x q85" }}
+    {{ $thumb := .Resize "1100x webp q85" }}
     <figure class="cert-fig"><a href="{{ .RelPermalink }}" target="_blank" rel="noopener"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $.Title }} certificate"></a></figure>
     {{ end }}
   </div>

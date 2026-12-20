@@ -51,7 +51,7 @@ enableRobotsTXT = true
 [markup]
   [markup.highlight]
     style = "tokyonight-night"
-    noClasses = true
+    noClasses = false
     lineNos = false
   [markup.goldmark.renderer]
     unsafe = true
