@@ -27,6 +27,14 @@
   }
   function base(p) { return "/" + p.replace(/^~?\/?/, "").replace(/\/$/, "") + "/"; }
 
+  // HTB line for neofetch, read from data/stats.yaml so it never goes stale
+  function htbLine() {
+    var st = {};
+    (data.htbStats || []).forEach(function (r) { st[r.key] = r.value; });
+    return [st.rank, st.level && "lvl " + st.level, st.machines && st.machines + " machines", st.sherlocks && st.sherlocks + " sherlocks"]
+      .filter(Boolean).join(" · ");
+  }
+
   var commands = {
     help: function () {
       print([
@@ -51,7 +59,7 @@
         "     ███   ███     employer Raise Guard",
         "     ▀███▄███▀     study    TEK-UP (eng., grad 2028)",
         "       ▀█▀         certs    eCDFP · eAIS · eCTHP · eCIR · CRTP · eCPPT · eJPT",
-        "                   htb      Prodigy · lvl 79 · 42 machines",
+        "                   htb      " + htbLine(),
         "                   team     no!dea",
         "                   shell    type 'help'"
       ].join("\n"));
