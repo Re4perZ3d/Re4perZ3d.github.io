@@ -84,7 +84,8 @@
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); // click on backdrop
   input.addEventListener("input", run);
   input.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    if (e.key === "Escape") { e.preventDefault(); dlg.close(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
     else if (e.key === "Enter") {
       var a = list.querySelectorAll("a")[active < 0 ? 0 : active];
