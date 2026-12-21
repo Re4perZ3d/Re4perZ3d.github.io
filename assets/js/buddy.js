@@ -1,5 +1,5 @@
-// ---- 23 + 25. Nyx, the cyber cat ----
-// A hooded, neon-eyed cat that strolls along the bottom of the screen, sits,
+// ---- 23 + 25 + 30 + 32. Nyx, the cyber cat ----
+// A cloaked neon cat that roams the page, hops onto cards, sits,
 // follows the cursor with her eyes, naps when you go quiet, and talks when you
 // pet her (click). The matrix command gives her shades. The × sends her away
 // on this browser; `pet` in the terminal calls her back.
@@ -38,51 +38,90 @@
     articles: "reading? I'll keep watch."
   };
 
-  var svg = '' +
-    '<svg viewBox="0 0 96 80" aria-hidden="true">' +
-    '<ellipse class="bd-shadow" cx="48" cy="76" rx="24" ry="3"/>' +
-    // sitting, facing the visitor
-    '<g class="bd-sit">' +
-      '<g class="bd-tail"><path class="bd-tailp" d="M62 70 C 76 70, 83 58, 77 47"/></g>' +
-      '<g class="bd-body">' +
-        '<path class="bd-cape" d="M29 43 C 25 24, 35 9, 48 9 C 61 9, 71 24, 67 43 C 61 37, 35 37, 29 43 Z"/>' +
-        '<ellipse class="bd-fur" cx="48" cy="61" rx="15" ry="12"/>' +
-        '<path class="bd-circuit" d="M40 57 h4 v5 h5 M57 59 h-3 v6"/><circle class="bd-node" cx="49" cy="62" r="1"/><circle class="bd-node" cx="54" cy="65" r="1"/>' +
-        '<g class="bd-capeg"><path class="bd-cape" d="M34 43 C 28 53, 25 64, 21 74 Q 29 71.5, 36 74.5 C 35.5 63, 35.5 52, 38 45 Z M62 43 C 68 53, 71 64, 75 74 Q 67 71.5, 60 74.5 C 60.5 63, 60.5 52, 58 45 Z"/></g>' +
-        '<path class="bd-fur" d="M37 30 L35 15 L44 24 Z M59 30 L61 15 L52 24 Z"/>' +
-        '<path class="bd-ear-in" d="M37.8 26.5 L37 18.5 L42 23.2 Z M58.2 26.5 L59 18.5 L54 23.2 Z"/>' +
-        '<circle class="bd-fur" cx="48" cy="36" r="13"/>' +
-        '<path class="bd-gem" d="M48 25.6 l1.5 1.9 -1.5 1.9 -1.5 -1.9 Z"/>' +
-        '<g class="bd-eyes">' +
-          '<ellipse class="bd-eye" cx="43" cy="35" rx="3" ry="3.5"/>' +
-          '<ellipse class="bd-eye" cx="53" cy="35" rx="3" ry="3.5"/>' +
-          '<g class="bd-pupils"><ellipse cx="43" cy="35" rx="1.05" ry="2.6"/><ellipse cx="53" cy="35" rx="1.05" ry="2.6"/></g>' +
-        '</g>' +
-        '<path class="bd-shut" d="M40 35.5 q3 2.1 6 0 M50 35.5 q3 2.1 6 0"/>' +
-        '<g class="bd-shades"><path d="M38.2 32.4 h8.6 v2.6 q0 3.4 -4.3 3.4 q-4.3 0 -4.3 -3.4 Z M49.2 32.4 h8.6 v2.6 q0 3.4 -4.3 3.4 q-4.3 0 -4.3 -3.4 Z M46.8 33.2 h2.4"/></g>' +
-        '<path class="bd-nose" d="M46.6 40.4 L49.4 40.4 L48 42 Z"/>' +
-        '<path class="bd-line" d="M48 42 q-1.6 2 -3.2 .7 M48 42 q1.6 2 3.2 .7"/>' +
-        '<path class="bd-whisk" d="M39 40 L29 38.5 M39 42 L29.5 43.5 M57 40 L67 38.5 M57 42 L66.5 43.5"/>' +
-        '<ellipse class="bd-fur" cx="42" cy="72" rx="4.2" ry="2.6"/><ellipse class="bd-fur" cx="54" cy="72" rx="4.2" ry="2.6"/>' +
-      '</g>' +
-      '<g class="bd-zzz"><text x="66" y="16">z</text><text x="72" y="8">z</text></g>' +
-    '</g>' +
-    // walking, side view facing right
-    '<g class="bd-walk">' +
-      '<g class="bd-tail"><path class="bd-tailp" d="M30 50 C 18 48, 13 37, 19 27"/></g>' +
-      '<path class="bd-leg bd-legB" d="M37 54 L37 71"/><path class="bd-leg bd-legA" d="M60 54 L60 71"/>' +
-      '<g class="bd-bob">' +
-        '<ellipse class="bd-fur" cx="48" cy="51" rx="19" ry="9.5"/>' +
-        '<path class="bd-cape" d="M33 44 C 43 39, 56 39, 63 44 L 60 51 C 52 49, 41 49, 31 54 Z"/>' +
-        '<path class="bd-circuit" d="M40 52 h6 v3 h6"/>' +
-        '<path class="bd-fur" d="M63 34 L63 22 L70 31 Z M71 31 L77 21 L77 34 Z"/>' +
-        '<circle class="bd-fur" cx="70" cy="40" r="10.5"/>' +
-        '<ellipse class="bd-eye" cx="74.5" cy="39" rx="2.3" ry="2.7"/>' +
-        '<path class="bd-nose" d="M79 42 L80.6 42.6 L79 43.6 Z"/>' +
-        '<path class="bd-whisk" d="M76 44 L86 43 M76 45.5 L85 47"/>' +
-      '</g>' +
-      '<path class="bd-leg bd-legA" d="M41 54 L41 71"/><path class="bd-leg bd-legB" d="M64 54 L64 71"/>' +
-    '</g>' +
+  // ---- 32. the drawing ----
+  // Black hooded cloak with a blue-to-red neon rim, one blue and one red eye.
+  // Four poses (sit, walk, jump, sleep) share one head; CSS shows one at a time.
+  var RIM = 'fill="url(#bd-cloak)" stroke="url(#bd-rim)" stroke-width="2.6" stroke-linejoin="round" filter="url(#bd-glow)"';
+  var FUR = 'fill="url(#bd-furg)" stroke="#5b4bb0" stroke-width="1.4" stroke-linejoin="round"';
+
+  function head(asleep) {
+    var ear = '<path d="M55 17 C52 27 52 36 54 44 C58 39 63 36 69 34 C65 28 60 22 55 17 Z" fill="#2c2350" stroke="#7a5cff" stroke-opacity=".5"/>';
+    var shut = '<g class="bd-shut" fill="none" stroke-width="2.8" stroke-linecap="round" filter="url(#bd-glow)">' +
+      '<path d="M67 74 Q78 82 89 75" stroke="#41c6ff"/><path d="M133 74 Q122 82 111 75" stroke="#ff5470"/></g>';
+    var open = '<g class="bd-eyes">' +
+      '<ellipse cx="78" cy="72" rx="16" ry="12" fill="url(#bd-haloB)"/><ellipse cx="122" cy="72" rx="16" ry="12" fill="url(#bd-haloR)"/>' +
+      '<path d="M64 66 C70 60 85 61 91 76 C85 84 70 83 64 66 Z" fill="url(#bd-eyeB)"/><path d="M136 66 C130 60 115 61 109 76 C115 84 130 83 136 66 Z" fill="url(#bd-eyeR)"/>' +
+      '<g class="bd-pupils"><ellipse cx="79" cy="71.5" rx="2.5" ry="7.4"/><ellipse cx="121" cy="71.5" rx="2.5" ry="7.4"/></g>' +
+      '<circle cx="75" cy="68" r="2.1" fill="#fff"/><circle cx="117" cy="68" r="2.1" fill="#fff"/>' +
+      '<path d="M62 64 C70 57 85 58 92 75 M138 64 C130 57 115 58 108 75" fill="none" stroke="#070512" stroke-width="2.4" stroke-linecap="round"/></g>' +
+      '<path class="bd-shades" d="M60 63 H94 V70 Q93 84 78 84 Q62 84 60 70 Z M106 63 H140 V70 Q138 84 122 84 Q107 84 106 70 Z M94 66 H106"/>';
+    return '<path d="M100 25 C91 25 83 27 76 31 C70 21 61 11 52 6 C47 19 45 35 47 50 C41 60 39 73 43 84 C50 101 74 112 100 112 C126 112 150 101 157 84 C161 73 159 60 153 50 C155 35 153 19 148 6 C139 11 130 21 124 31 C117 27 109 25 100 25 Z" ' + RIM + '/>' +
+      ear + '<g transform="matrix(-1 0 0 1 200 0)">' + ear + '</g>' +
+      '<path d="M100 45 C88 40 70 42 60 54 C51 66 53 82 65 91 C76 99 89 102 100 102 C111 102 124 99 135 91 C147 82 149 66 140 54 C130 42 112 40 100 45 Z" fill="url(#bd-furg)" stroke="#080611" stroke-width="3"/>' +
+      '<path d="M58 57 C70 43 88 42 100 47 C112 42 130 43 142 57" fill="none" stroke="#04030a" stroke-width="5" opacity=".55"/>' +
+      '<path d="M100 48 l4 6 -4 7 -4 -7 Z" fill="#c99bff"/>' +
+      (asleep ? shut : open) +
+      '<path d="M96 84 Q100 82.4 104 84 Q103 88 100 89 Q97 88 96 84 Z" fill="#ff9dbb"/>' +
+      '<path d="M100 89 V91 M100 91 Q96 96 91 93 M100 91 Q104 96 109 93" fill="none" stroke="#8d80c4" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<g fill="none" stroke-width="1.3" stroke-linecap="round" opacity=".85"><path d="M66 85 Q50 82 36 85 M67 90 Q52 91 40 97" stroke="#7fdcff"/><path d="M134 85 Q150 82 164 85 M133 90 Q148 91 160 97" stroke="#ff8fa6"/></g>';
+  }
+  function badge(x, y, k) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><g class="bd-badge">' +
+      '<path d="M0 -12 L10.5 -6 V6 L0 12 L-10.5 6 V-6 Z" fill="#160f2c" stroke="#b77bff" stroke-width="2" filter="url(#bd-glow)"/><text y="3.8" text-anchor="middle">RZ</text></g></g>';
+  }
+  function tail(d) {
+    return '<g class="bd-tail" fill="none" stroke-linecap="round"><path d="' + d + '" stroke="#ff3563" stroke-width="13" filter="url(#bd-glow)"/><path d="' + d + '" stroke="#141024" stroke-width="9"/></g>';
+  }
+  function paw(x) {
+    return '<path d="M' + (x - 10) + ' 181 C' + (x - 11) + ' 172 ' + (x + 11) + ' 172 ' + (x + 10) + ' 181 C' + (x + 9) + ' 185 ' + (x - 9) + ' 185 ' + (x - 10) + ' 181 Z M' + (x - 3) + ' 183 v-4 M' + (x + 3) + ' 183 v-4" fill="#231d40" stroke="#4a3f80" stroke-width="1.2" stroke-linecap="round"/>';
+  }
+  // l = [x, y, angle, hind leg?, animation class]
+  function leg(l) {
+    return '<g transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ')"><g class="' + l[4] + '"><path ' + FUR + ' d="' +
+      (l[3] ? 'M-12 -10 C-15 6 -8 14 -8 22 C-9 32 -7 40 -7 45 H8 C9 41 5 39 4 37 C4 28 9 18 12 4 C13 -8 -6 -18 -12 -10 Z'
+            : 'M-9 -10 C-8 8 -6 24 -6 45 H9 C10 41 6 39 5 37 C6 24 9 8 9 -10 Z') + '"/></g></g>';
+  }
+  function side(cls, tailPath, cloakBack, legs) {
+    return '<g class="' + cls + '"><g transform="translate(-20 22)">' + tail(tailPath) + leg(legs[0]) + leg(legs[1]) +
+      '<g class="bd-bob"><path d="M44 100 C42 80 62 74 86 76 C116 78 140 70 166 72 C182 84 180 112 164 120 C140 126 104 118 80 124 C58 128 46 118 44 100 Z" ' + FUR + '/></g>' +
+      leg(legs[2]) + leg(legs[3]) +
+      '<g class="bd-bob"><path d="M168 66 C140 60 112 66 88 68 C70 69 50 66 ' + cloakBack + ' C70 108 112 116 164 112 Z" ' + RIM + '/>' +
+      '<path d="M60 84 C90 80 120 82 150 80 M56 96 C90 92 120 96 150 94" stroke="#8f6bff" stroke-opacity=".3" stroke-width="1.4" fill="none"/>' +
+      '<g transform="translate(116 14) scale(.72)">' + head() + '</g>' + badge(188, 103, 0.72) + '</g></g></g>';
+  }
+  function eyeGrad(id, a, b, c) {
+    return '<radialGradient id="' + id + '" cx=".5" cy=".6" r=".65"><stop offset="0" stop-color="' + a + '"/><stop offset=".45" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></radialGradient>';
+  }
+  function halo(id, c) {
+    return '<radialGradient id="' + id + '"><stop offset=".3" stop-color="' + c + '" stop-opacity=".5"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
+  }
+
+  var svg = '<svg viewBox="0 0 200 200" aria-hidden="true"><defs>' +
+    '<linearGradient id="bd-rim" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="165" y2="0"><stop offset="0" stop-color="#35c8ff"/><stop offset=".42" stop-color="#8f6bff"/><stop offset=".62" stop-color="#c04dff"/><stop offset="1" stop-color="#ff3563"/></linearGradient>' +
+    '<linearGradient id="bd-cloak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1935"/><stop offset="1" stop-color="#0a0815"/></linearGradient>' +
+    '<linearGradient id="bd-furg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262143"/><stop offset="1" stop-color="#120f22"/></linearGradient>' +
+    eyeGrad("bd-eyeB", "#d5f8ff", "#41c6ff", "#1763e8") + eyeGrad("bd-eyeR", "#ffe0e2", "#ff5470", "#d3143f") + halo("bd-haloB", "#35a8ff") + halo("bd-haloR", "#ff3563") +
+    '<filter id="bd-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '</defs>' +
+    '<ellipse class="bd-shadow" cx="102" cy="187" rx="66" ry="6"/>' +
+    '<g class="bd-sit">' + tail("M138 172 C168 178 186 160 177 138 C172 126 160 128 162 138") + '<g class="bd-body">' +
+      '<path d="M70 98 C54 116 43 148 37 182 L50 177 L58 185 L70 179 H130 L142 185 L150 177 L163 182 C157 148 146 116 130 98 Z" ' + RIM + '/>' +
+      '<path d="M80 104 C71 128 70 156 74 181 H126 C130 156 129 128 120 104 Z" fill="url(#bd-furg)"/>' +
+      '<path d="M80 106 C71 130 70 156 74 179 M120 106 C129 130 130 156 126 179" fill="none" stroke="#6a55c8" stroke-opacity=".6" stroke-width="1.5"/>' +
+      '<path d="M100 138 V180 M84 148 C82 160 82 170 83 178 M116 148 C118 160 118 170 117 178" stroke="#080611" stroke-width="2" fill="none"/>' +
+      paw(87) + paw(113) +
+      '<path d="M57 138 C53 150 50 162 48 172 M63 132 C60 146 58 160 58 174" stroke="#35c8ff" stroke-opacity=".35" stroke-width="1.4" fill="none"/>' +
+      '<path d="M143 138 C147 150 150 162 152 172 M137 132 C140 146 142 160 142 174" stroke="#ff3563" stroke-opacity=".35" stroke-width="1.4" fill="none"/>' +
+      head() + badge(100, 121, 1) + '</g></g>' +
+    side("bd-walk", "M48 92 C24 92 14 72 22 52 C26 42 36 46 32 56", "36 78 C42 86 38 92 32 100 C44 102 48 108 44 118",
+      [[84, 112, 0, 1, "bd-legB"], [136, 112, 0, 0, "bd-legA"], [60, 112, 0, 1, "bd-legA"], [158, 112, 0, 0, "bd-legB"]]) +
+    side("bd-jump", "M50 98 C30 104 14 98 8 82", "26 54 C32 68 28 72 20 78 C34 82 38 88 34 96",
+      [[80, 106, 46, 1, ""], [146, 100, -62, 0, ""], [62, 104, 58, 1, ""], [160, 98, -48, 0, ""]]) +
+    '<g class="bd-nap"><g transform="translate(-10 0)"><g class="bd-body">' +
+      '<path d="M30 182 C18 150 44 112 96 108 C154 104 196 134 194 166 C194 178 190 184 180 184 H40 Z" ' + RIM + '/>' +
+      '<path d="M92 118 C130 112 172 132 176 164 M104 126 C132 124 156 140 160 166" stroke="#8f6bff" stroke-opacity=".35" stroke-width="1.5" fill="none"/>' +
+      tail("M186 172 C176 186 130 184 104 181") + '<g transform="translate(-2 78) scale(.94)">' + head(true) + '</g></g>' +
+      '<g class="bd-zzz"><text x="158" y="92" font-size="16">z</text><text x="174" y="72" font-size="22">z</text><text x="194" y="48" font-size="28">Z</text></g></g></g>' +
     '</svg>';
 
   var root, catBtn, bubble, pupils, bubbleTimer, sleepTimer, blinkTimer, pets = 0;
@@ -103,7 +142,16 @@
       setTimeout(function () { root && root.classList.remove("stretch"); }, 600);
     }
     clearTimeout(sleepTimer);
-    sleepTimer = setTimeout(function () { if (root && !root.classList.contains("talking")) { stopWalk(); root.classList.add("sleep"); } }, 45000);
+    sleepTimer = setTimeout(function () { if (root && !root.classList.contains("talking")) nap(); }, 45000);
+  }
+
+  // lying down is wider than sitting: if that would cover text, nap on the ground
+  function nap() {
+    if (jumping) return;
+    stopWalk();
+    var r = root.getBoundingClientRect(), lie = function () { if (root) root.classList.add("sleep"); };
+    if (mode === "perch" && !reduce && !fits(obstacles(r.top, r.bottom), r.left, r.top, NAPPING, root.classList.contains("small") ? SMALL : 1)) jumpDown(lie);
+    else lie();
   }
 
   function blinkLoop() {
@@ -122,10 +170,10 @@
     ticking = false;
     if (!root || root.classList.contains("sleep")) return;
     var r = catBtn.getBoundingClientRect();
-    var ex = r.left + r.width * 0.5, ey = r.top + r.height * 0.46;
+    var ex = r.left + r.width * 0.5, ey = r.top + r.height * 0.36;
     var dx = px - ex, dy = py - ey, d = Math.sqrt(dx * dx + dy * dy) || 1;
     var k = Math.min(1, d / 260);
-    pupils.setAttribute("transform", "translate(" + (dx / d * 1.6 * k).toFixed(2) + " " + (dy / d * 1.3 * k).toFixed(2) + ")");
+    pupils.setAttribute("transform", "translate(" + (dx / d * 3.4 * k).toFixed(2) + " " + (dy / d * 2.4 * k).toFixed(2) + ")");
   }
   function onMove(e) {
     px = e.clientX; py = e.clientY;
@@ -154,14 +202,14 @@
   // positioned on the page, so she scrolls away with it; once her card leaves
   // the screen she reappears on the ground.
   var PERCH = ".cat-card, .card, .proj, .post-head";
-  var W = 96, H = 80, GROUND = 6, SPEED = 60;
+  var W = 88, H = 88, GROUND = 6, SPEED = 80;
   var walkTimer, offTimer, anim = null, walking = false, jumping = false, hovered = false;
   var x = 14, mode = "ground", perch = null, ox = 0, oy = 0;
   function vw() { return document.documentElement.clientWidth; }
   function vh() { return window.innerHeight; }
   function bubbleSide(sx) { root.classList.toggle("bubble-right", sx > vw() - 280); }
   function setGround(sx) {
-    mode = "ground"; perch = null; x = sx;
+    mode = "ground"; perch = null; x = sx; resize(1);
     root.style.position = "fixed"; root.style.top = "auto"; root.style.bottom = GROUND + "px";
     root.style.left = Math.round(sx) + "px";
     bubbleSide(sx);
@@ -245,14 +293,27 @@
     document.querySelectorAll("main button, main input, main img, main svg, .dock, .term-wrap").forEach(function (el) { add(el.getBoundingClientRect()); });
     return out;
   }
-  function spotOn(el) {
-    var r = el.getBoundingClientRect(), sy = r.top - H + 5, free = [], sx;
-    var obs = obstacles(sy + 8, r.top);
-    for (sx = r.left + 4; sx <= r.right - W - 4; sx += 6) {
-      if (!obs.some(function (o) { return o.right > sx + 20 && o.left < sx + 76; })) free.push(sx);
-    }
-    return free.length ? { x: free[(Math.random() * free.length) | 0], y: sy } : null;
+  // her outline as [top, bottom, left, right] boxes, in pixels
+  var SITTING = [[2, 50, 18, 71], [50, 62, 25, 64], [55, 82, 16, 82]];
+  var NAPPING = [[36, 82, 4, 82]];
+  // k = her size; she shrinks towards her paws (44, 81) to fit a tight gap
+  var SMALL = 0.66;
+  function fits(obs, sx, sy, shape, k) {
+    shape = shape.map(function (b) { return [81 + (b[0] - 81) * k, 81 + (b[1] - 81) * k, 44 + (b[2] - 44) * k, 44 + (b[3] - 44) * k]; });
+    return !obs.some(function (o) {
+      return shape.some(function (b) { return o.bottom > sy + b[0] && o.top < sy + b[1] && o.right > sx + b[2] && o.left < sx + b[3]; });
+    });
   }
+  function spotOn(el) {
+    var r = el.getBoundingClientRect(), sy = r.top - H + 7, free = [], sx;
+    var obs = obstacles(sy, r.top);
+    [1, SMALL].some(function (k) {
+      for (sx = r.left + 4; sx <= r.right - W - 4; sx += 4) if (fits(obs, sx, sy, SITTING, k)) free.push({ x: sx, y: sy, k: k });
+      return free.length;
+    });
+    return free.length ? free[(Math.random() * free.length) | 0] : null;
+  }
+  function resize(k) { root.classList.toggle("small", k < 1); }
   function hopOnto(el) {
     var s = spotOn(el);
     if (!s) return false;
@@ -260,9 +321,9 @@
     if (mode === "ground" && Math.abs(s.x - x) > 260) {
       walkTo(s.x + (s.x > x ? -90 : 90), function () {
         var s2 = el.getBoundingClientRect().top > 110 && spotOn(el);
-        if (s2) jumpTo(s2.x, s2.y, land);
+        if (s2) { resize(s2.k); jumpTo(s2.x, s2.y, land); }
       });
-    } else jumpTo(s.x, s.y, land);
+    } else { resize(s.k); jumpTo(s.x, s.y, land); }
     return true;
   }
   function tryHop(list) {
@@ -270,9 +331,10 @@
     for (var i = 0; i < list.length; i++) if (hopOnto(list[i])) return true;
     return false;
   }
-  function jumpDown() {
+  function jumpDown(done) {
+    resize(1);
     var sx = Math.max(10, Math.min(vw() - W - 10, x + (Math.random() < 0.5 ? -70 : 70)));
-    jumpTo(sx, vh() - GROUND - H, function () { setGround(root.getBoundingClientRect().left); });
+    jumpTo(sx, vh() - GROUND - H, function () { setGround(root.getBoundingClientRect().left); if (done) done(); });
   }
   function pickSpot() {
     var w = vw(), max = w - W - 14, dockL = w / 2 - 150, dockR = w / 2 + 150, t;
@@ -295,7 +357,7 @@
         });
         if (tryHop(near)) return;
       }
-      if (roll < 0.7) { var to = spotOn(perch); if (to) walkTo(to.x); else jumpDown(); }
+      if (roll < 0.7) { var to = spotOn(perch); if (to) { resize(to.k); walkTo(to.x); } else jumpDown(); }
       else jumpDown();
     }
   }
