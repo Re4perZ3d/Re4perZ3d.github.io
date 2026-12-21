@@ -6,7 +6,7 @@ side: "red"
 summary: "A Next.js middleware-auth bypass (CVE-2025-29927) opens an unguarded download route, LFI through it leaks the compiled NextAuth source with a hard-coded credential, and a sudo Terraform apply with a dev-override provider runs attacker code as root."
 tags: ["htb-machine", "nextjs", "cve-2025-29927", "lfi", "terraform", "linux-privesc"]
 ---
-**Box:** Previous &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.83
+**Box:** Previous &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium
 
 {{< figure src="solved.png" alt="HTB solved badge for Previous" class="solved-badge" >}}
 

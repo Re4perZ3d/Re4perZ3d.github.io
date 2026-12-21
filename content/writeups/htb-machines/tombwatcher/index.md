@@ -6,7 +6,7 @@ side: "red"
 summary: "A six-link Active Directory ACL chain — targeted kerberoast, a gMSA read, a WriteOwner, shadow credentials — leads to a user who can restore a deleted cert_admin account, and an unpatched V1 certificate template (ESC15 / CVE-2024-49019) mints an Administrator certificate."
 tags: ["htb-machine", "active-directory", "adcs", "esc15", "gmsa", "shadow-credentials", "recycle-bin"]
 ---
-**Box:** TombWatcher &nbsp;·&nbsp; **OS:** Windows (AD / `tombwatcher.htb`) &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.72
+**Box:** TombWatcher &nbsp;·&nbsp; **OS:** Windows (AD / `tombwatcher.htb`) &nbsp;·&nbsp; **Difficulty:** Medium
 
 {{< figure src="solved.png" alt="HTB solved badge for TombWatcher" class="solved-badge" >}}
 

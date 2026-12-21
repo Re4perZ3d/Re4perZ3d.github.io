@@ -6,7 +6,7 @@ side: "red"
 summary: "An IDOR on a file-download app leaks a site backup with bcrypt hashes, a PHP ssh2.exec:// wrapper injected through the download's format parameter gives RCE, and a root cron that only checks a binary's embedded signature section is defeated by copying that section onto a malicious binary."
 tags: ["htb-machine", "idor", "php-wrappers", "ssh2", "linux-privesc", "cron"]
 ---
-**Box:** Era &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.79
+**Box:** Era &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium
 
 {{< figure src="solved.png" alt="HTB solved badge for Era" class="solved-badge" >}}
 
