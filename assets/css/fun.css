@@ -52,7 +52,6 @@ html.dx-on main, html.dx-on .footer { filter: blur(6px) brightness(.5); transfor
 .buddy { position: fixed; left: 14px; bottom: 6px; z-index: 1001; width: 96px; height: 80px; pointer-events: none;
   opacity: 0; transition: opacity .5s ease; }
 .buddy.in { opacity: 1; }
-.buddy.moving { transition: opacity .5s ease, left var(--walk, 3s) linear; }
 .buddy button { pointer-events: auto; }
 .bd-cat-btn { display: block; width: 96px; height: 80px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 12px; }
 .bd-cat-btn svg { width: 100%; height: 100%; overflow: visible; }
@@ -90,6 +89,11 @@ html.dx-on main, html.dx-on .footer { filter: blur(6px) brightness(.5); transfor
 .bd-walk .bd-legA { transform-origin: 50% 0; transform-box: fill-box; animation: bd-step .5s ease-in-out infinite; }
 .bd-walk .bd-legB { transform-origin: 50% 0; transform-box: fill-box; animation: bd-step .5s ease-in-out infinite reverse; }
 .bd-walk .bd-bob { animation: bd-bob .25s ease-in-out infinite alternate; }
+/* 30. mid-jump: legs stretched, no stepping; a softer shadow while in the air */
+.buddy.jumping .bd-walk .bd-legA, .buddy.jumping .bd-walk .bd-legB, .buddy.jumping .bd-walk .bd-bob { animation: none; }
+.buddy.jumping .bd-walk .bd-legA { transform: rotate(-28deg); }
+.buddy.jumping .bd-walk .bd-legB { transform: rotate(28deg); }
+.buddy.jumping .bd-shadow { opacity: .15; }
 .bd-walk .bd-tail { transform-origin: 28px 50px; animation: bd-swish 1.2s ease-in-out infinite; }
 
 .buddy.blink .bd-eyes { transform: scaleY(.1); }

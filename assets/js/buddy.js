@@ -149,49 +149,184 @@
     say(line);
   }
 
-  // ---- 25. strolling ----
-  var walkTimer, walking = false, hovered = false, x = 14;
+  // ---- 25 + 30. strolling, and hopping onto cards ----
+  // On the ground she is fixed to the bottom of the screen. On a card she is
+  // positioned on the page, so she scrolls away with it; once her card leaves
+  // the screen she reappears on the ground.
+  var PERCH = ".cat-card, .card, .proj, .post-head";
+  var W = 96, H = 80, GROUND = 6, SPEED = 60;
+  var walkTimer, offTimer, anim = null, walking = false, jumping = false, hovered = false;
+  var x = 14, mode = "ground", perch = null, ox = 0, oy = 0;
   function vw() { return document.documentElement.clientWidth; }
-  function place(nx) {
-    x = nx;
-    root.style.left = Math.round(x) + "px";
-    root.classList.toggle("bubble-right", x > vw() - 280);
+  function vh() { return window.innerHeight; }
+  function bubbleSide(sx) { root.classList.toggle("bubble-right", sx > vw() - 280); }
+  function setGround(sx) {
+    mode = "ground"; perch = null; x = sx;
+    root.style.position = "fixed"; root.style.top = "auto"; root.style.bottom = GROUND + "px";
+    root.style.left = Math.round(sx) + "px";
+    bubbleSide(sx);
   }
-  function stopWalk() {
-    if (!walking) return;
-    walking = false;
+  // switch to page coordinates, keeping her where she is on screen
+  function toPage() {
     var r = root.getBoundingClientRect();
-    root.classList.remove("moving", "walking");
-    place(r.left);
+    root.style.position = "absolute"; root.style.bottom = "auto";
+    root.style.left = (r.left + window.scrollX) + "px"; root.style.top = (r.top + window.scrollY) + "px";
+    var r2 = root.getBoundingClientRect();
+    ox = r.left - r2.left; oy = r.top - r2.top;
+    root.style.left = (r.left + window.scrollX + ox) + "px"; root.style.top = (r.top + window.scrollY + oy) + "px";
+  }
+  function pageLeft(sx) { return sx + window.scrollX + ox; }
+  function pageTop(sy) { return sy + window.scrollY + oy; }
+  function stopWalk() {
+    if (!walking || jumping) return;
+    if (anim) { try { anim.commitStyles(); } catch (e) {} anim.cancel(); anim = null; }
+    walking = false;
+    root.classList.remove("walking");
+    x = root.getBoundingClientRect().left;
+  }
+  function go(frames, ms, easing, done) {
+    walking = true;
+    root.classList.add("walking");
+    anim = root.animate(frames, { duration: ms, easing: easing || "linear", fill: "forwards" });
+    anim.onfinish = function () {
+      if (!anim) return;
+      try { anim.commitStyles(); } catch (e) {}
+      anim.cancel(); anim = null;
+      walking = false; jumping = false;
+      root.classList.remove("walking", "jumping");
+      x = root.getBoundingClientRect().left;
+      bubbleSide(x);
+      if (done) done();
+    };
+  }
+  // walk sideways in the current mode
+  function walkTo(sx, done) {
+    var from = root.getBoundingClientRect().left, dist = Math.abs(sx - from);
+    if (dist < 4) { if (done) done(); return; }
+    root.classList.toggle("face-left", sx < from);
+    var l0 = parseFloat(root.style.left), l1 = l0 + (sx - from);
+    go([{ left: l0 + "px" }, { left: l1 + "px" }], dist / SPEED * 1000, "linear", done);
+  }
+  // jump in an arc to a screen point (sx, sy = top of her box)
+  function jumpTo(sx, sy, done) {
+    if (mode === "ground") toPage();
+    var r = root.getBoundingClientRect();
+    var l0 = parseFloat(root.style.left), t0 = parseFloat(root.style.top);
+    var l1 = pageLeft(sx), t1 = pageTop(sy), peak = Math.min(t0, t1) - 46 - Math.abs(t1 - t0) * 0.15;
+    root.classList.toggle("face-left", sx < r.left);
+    jumping = true;
+    root.classList.add("jumping");
+    var ms = 520 + Math.min(500, Math.hypot(sx - r.left, sy - r.top) * 0.9);
+    go([
+      { left: l0 + "px", top: t0 + "px", easing: "ease-out" },
+      { left: (l0 + (l1 - l0) * 0.5) + "px", top: peak + "px", easing: "ease-in" },
+      { left: l1 + "px", top: t1 + "px" }
+    ], ms, "linear", done);
+  }
+  function visiblePerches() {
+    var out = [];
+    document.querySelectorAll(PERCH).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width > W + 40 && r.top > 110 && r.top < vh() - 140 && el !== perch) out.push(el);
+    });
+    return out;
+  }
+  // a spot on the card's top edge where her body covers no text, button or
+  // image. Measured on the words themselves, so empty parts of a card are fine.
+  function obstacles(top, bottom) {
+    var out = [], range = document.createRange(), n;
+    function add(r) { if (r.width && r.bottom > top && r.top < bottom) out.push(r); }
+    var tw = document.createTreeWalker(document.querySelector("main") || document.body, NodeFilter.SHOW_TEXT);
+    while ((n = tw.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      range.selectNodeContents(n);
+      Array.prototype.forEach.call(range.getClientRects(), add);
+    }
+    document.querySelectorAll("main button, main input, main img, main svg, .dock, .term-wrap").forEach(function (el) { add(el.getBoundingClientRect()); });
+    return out;
+  }
+  function spotOn(el) {
+    var r = el.getBoundingClientRect(), sy = r.top - H + 5, free = [], sx;
+    var obs = obstacles(sy + 8, r.top);
+    for (sx = r.left + 4; sx <= r.right - W - 4; sx += 6) {
+      if (!obs.some(function (o) { return o.right > sx + 20 && o.left < sx + 76; })) free.push(sx);
+    }
+    return free.length ? { x: free[(Math.random() * free.length) | 0], y: sy } : null;
+  }
+  function hopOnto(el) {
+    var s = spotOn(el);
+    if (!s) return false;
+    var land = function () { mode = "perch"; perch = el; };
+    if (mode === "ground" && Math.abs(s.x - x) > 260) {
+      walkTo(s.x + (s.x > x ? -90 : 90), function () {
+        var s2 = el.getBoundingClientRect().top > 110 && spotOn(el);
+        if (s2) jumpTo(s2.x, s2.y, land);
+      });
+    } else jumpTo(s.x, s.y, land);
+    return true;
+  }
+  function tryHop(list) {
+    list = list.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 4);
+    for (var i = 0; i < list.length; i++) if (hopOnto(list[i])) return true;
+    return false;
+  }
+  function jumpDown() {
+    var sx = Math.max(10, Math.min(vw() - W - 10, x + (Math.random() < 0.5 ? -70 : 70)));
+    jumpTo(sx, vh() - GROUND - H, function () { setGround(root.getBoundingClientRect().left); });
   }
   function pickSpot() {
-    var w = vw(), max = w - 110, dockL = w / 2 - 150, dockR = w / 2 + 150, t;
+    var w = vw(), max = w - W - 14, dockL = w / 2 - 150, dockR = w / 2 + 150, t;
     for (var i = 0; i < 6; i++) {
       t = 10 + Math.random() * Math.max(0, max - 10);
-      if ((t + 96 < dockL || t > dockR) && Math.abs(t - x) > 120) return t;
+      if ((t + W < dockL || t > dockR) && Math.abs(t - x) > 120) return t;
     }
     return x < w / 2 ? Math.max(10, max) : 10;
+  }
+  function step() {
+    var perches = visiblePerches(), roll = Math.random();
+    if (mode === "ground") {
+      if (!(perches.length && roll < 0.55 && tryHop(perches))) walkTo(pickSpot());
+    } else {
+      if (perches.length && roll < 0.4) {
+        // to a neighbouring card, if it's close enough to jump
+        var near = perches.filter(function (el) {
+          var a = el.getBoundingClientRect(), b = perch.getBoundingClientRect();
+          return Math.hypot(a.left - b.left, a.top - b.top) < 600;
+        });
+        if (tryHop(near)) return;
+      }
+      if (roll < 0.7) { var to = spotOn(perch); if (to) walkTo(to.x); else jumpDown(); }
+      else jumpDown();
+    }
   }
   function walkLoop() {
     clearTimeout(walkTimer);
     walkTimer = setTimeout(function () {
       if (!root) return;
-      var busy = root.classList.contains("sleep") || root.classList.contains("talking") || hovered || document.hidden;
-      if (!busy) {
-        var to = pickSpot(), dist = Math.abs(to - x);
-        walking = true;
-        root.classList.toggle("face-left", to < x);
-        root.style.setProperty("--walk", (dist / 55).toFixed(2) + "s");
-        root.classList.add("walking", "moving");
-        place(to);
-      }
+      var busy = walking || root.classList.contains("sleep") || root.classList.contains("talking") || hovered || document.hidden;
+      if (!busy) step();
       walkLoop();
-    }, 7000 + Math.random() * 9000);
+    }, 5000 + Math.random() * 7000);
   }
-  function onWalkEnd(e) {
-    if (e.propertyName !== "left" || !walking) return;
-    walking = false;
-    root.classList.remove("walking", "moving");
+  // her card scrolled away: come back on the ground
+  function checkPerch() {
+    if (!root || mode !== "perch" || jumping) return;
+    var r = perch && perch.getBoundingClientRect();
+    var gone = !r || !perch.isConnected || r.bottom < 70 || r.top > vh() - 20;
+    clearTimeout(offTimer);
+    if (gone) offTimer = setTimeout(function () {
+      if (!root || mode !== "perch") return;
+      stopWalk();
+      root.classList.remove("in");
+      setTimeout(function () { if (!root) return; setGround(pickSpot()); root.classList.add("in"); }, 500);
+    }, 900);
+  }
+
+  function onScroll() { wake(); checkPerch(); }
+  function onResize() {
+    if (!root || jumping) return;
+    stopWalk();
+    setGround(Math.max(10, Math.min(vw() - W - 14, x)));
   }
 
   function mount() {
@@ -209,17 +344,16 @@
     catBtn.addEventListener("click", function () { stopWalk(); pet(); });
     root.addEventListener("pointerenter", function () { hovered = true; stopWalk(); });
     root.addEventListener("pointerleave", function () { hovered = false; });
-    root.addEventListener("transitionend", onWalkEnd);
-    window.addEventListener("resize", function () { if (root && x > vw() - 100) place(Math.max(10, vw() - 110)); });
+    window.addEventListener("resize", onResize);
     root.querySelector(".bd-close").addEventListener("click", function () {
       say("fine. type 'pet' if you miss me.", 1800);
       setTimeout(unmount, 1500);
       store.set("buddyHidden", "1");
     });
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", wake);
-    place(x);
+    setGround(x);
     if (!reduce) { blinkLoop(); walkLoop(); }
     wake();
     requestAnimationFrame(function () { root && root.classList.add("in"); });
@@ -236,10 +370,12 @@
   function unmount() {
     if (!root) return;
     window.removeEventListener("pointermove", onMove);
-    window.removeEventListener("scroll", wake);
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onResize);
     window.removeEventListener("keydown", wake);
-    clearTimeout(sleepTimer); clearTimeout(blinkTimer); clearTimeout(bubbleTimer); clearTimeout(walkTimer);
-    walking = false;
+    clearTimeout(sleepTimer); clearTimeout(blinkTimer); clearTimeout(bubbleTimer); clearTimeout(walkTimer); clearTimeout(offTimer);
+    if (anim) anim.cancel();
+    anim = null; walking = false; jumping = false;
     root.remove();
     root = null;
   }
