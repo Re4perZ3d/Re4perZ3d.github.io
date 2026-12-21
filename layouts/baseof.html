@@ -78,17 +78,17 @@
   </button>
   <audio id="bgm" src="{{ "audio/bgm.mp3" | relURL }}" loop preload="none"></audio>
   {{- end }}
-  <script src="{{ "js/matrix.js" | relURL }}" defer></script>
-  <script src="{{ "js/terminal.js" | relURL }}" defer></script>
-  <script src="{{ "js/effects.js" | relURL }}" defer></script>
-  <script src="{{ "js/motion.js" | relURL }}" defer></script>
-  <script src="{{ "js/domain.js" | relURL }}" defer></script>
-  <script src="{{ "js/buddy.js" | relURL }}" defer></script>
-  <script src="{{ "js/search.js" | relURL }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" defer></script>
-  {{ if $bgm }}<script src="{{ "js/music.js" | relURL }}" defer></script>{{ end }}
-  {{ if .IsHome }}<script src="{{ "js/intro.js" | relURL }}" defer></script>
-  <script src="{{ "js/hero.js" | relURL }}" defer></script>
-  <script src="{{ "js/gallery.js" | relURL }}" defer></script>{{ end }}
+  <script src="{{ partial "js.html" "matrix" }}" defer></script>
+  <script src="{{ partial "js.html" "terminal" }}" defer></script>
+  <script src="{{ partial "js.html" "effects" }}" defer></script>
+  <script src="{{ partial "js.html" "motion" }}" defer></script>
+  <script src="{{ partial "js.html" "domain" }}" defer></script>
+  <script src="{{ partial "js.html" "buddy" }}" defer></script>
+  <script src="{{ partial "js.html" "search" }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" defer></script>
+  {{ if $bgm }}<script src="{{ partial "js.html" "music" }}" defer></script>{{ end }}
+  {{ if .IsHome }}<script src="{{ partial "js.html" "intro" }}" defer></script>
+  <script src="{{ partial "js.html" "hero" }}" defer></script>
+  <script src="{{ partial "js.html" "gallery" }}" defer></script>{{ end }}
   {{ block "scripts" . }}{{ end }}
   {{- if hugo.IsProduction }}
   <script data-goatcounter="https://re4perz3d.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

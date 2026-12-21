@@ -1,0 +1,5 @@
+{{- /* Script URL with a content hash (e.g. /js/terminal.min.<hash>.js), so a
+       browser never keeps running an old copy after a deploy. */ -}}
+{{- with resources.Get (printf "js/%s.js" .) -}}
+{{- (. | minify | fingerprint).RelPermalink -}}
+{{- end -}}
