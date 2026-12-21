@@ -17,6 +17,16 @@
     setTimeout(function () { reveals.forEach(function (el) { el.classList.add("shown"); }); }, 2500);
   }
 
+  // ---- 28. "3 days ago" for <time class="ago"> ----
+  document.querySelectorAll("time.ago").forEach(function (t) {
+    var d = new Date(t.getAttribute("datetime") + "T00:00:00Z");
+    if (isNaN(d)) return;
+    var days = Math.floor((Date.now() - d.getTime()) / 864e5);
+    t.title = t.getAttribute("datetime");
+    t.textContent = days <= 0 ? "today" : days === 1 ? "yesterday" :
+      days < 31 ? days + " days ago" : days < 365 ? Math.round(days / 30) + " months ago" : t.getAttribute("datetime");
+  });
+
   // ---- stat counters ----
   function runCounters() {
     document.querySelectorAll("[data-count] dd").forEach(function (dd) {

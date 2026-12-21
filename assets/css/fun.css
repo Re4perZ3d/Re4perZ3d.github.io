@@ -175,3 +175,8 @@ html.dx-on main, html.dx-on .footer { filter: blur(6px) brightness(.5); transfor
 [data-filter-item][hidden] { display: none !important; }
 .all-h { margin-top: 2.5rem; }
 @media (max-width: 560px) { .filter-label { min-width: 100%; } }
+
+/* ---------- 28. currently hacking line ---------- */
+.hacking { margin: .35rem 0 0; color: var(--green, #7ee787); font-size: .92em; }
+.hacking a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.hacking a:hover { color: var(--cyan, #5ee7ff); }

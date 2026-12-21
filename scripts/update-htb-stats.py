@@ -10,6 +10,9 @@ response carries a level field (see find_level). Left alone on purpose: rank
 (the API's rank field does not match the value shown on the site) and the
 season row (manual edit).
 
+Also writes the newest entry of the profile activity feed (API v5) to
+data/activity.yaml for the homepage's "currently hacking" line.
+
 Usage:
     HTB_API_TOKEN=... python3 scripts/update-htb-stats.py [--dry-run] [--debug]
 """
@@ -24,6 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATS_YAML = ROOT / "data" / "stats.yaml"
 API = "https://labs.hackthebox.com/api/v4"
+API_V5 = "https://labs.hackthebox.com/api/v5"
+ACTIVITY_YAML = ROOT / "data" / "activity.yaml"
 PROFILE_ID = "1720033"
 
 # key in stats.yaml -> (endpoint, path into the JSON response)
@@ -34,8 +39,8 @@ ENDPOINTS = {
 }
 
 
-def fetch(endpoint, token):
-    req = urllib.request.Request(API + endpoint, headers={
+def fetch(endpoint, token, base=API):
+    req = urllib.request.Request(base + endpoint, headers={
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
         "User-Agent": "personal-site-stats/1.0",
@@ -73,6 +78,35 @@ def find_level(profile):
 def current_value(key):
     m = re.search(r'- \{ key: "' + re.escape(key) + r'",\s*value: "([^"]*)"', STATS_YAML.read_text(encoding="utf-8"))
     return m.group(1) if m else None
+
+
+def update_activity(token, dry_run):
+    """Write the newest activity entry; never fail the run over it."""
+    try:
+        res = fetch(f"/user/profile/activity/{PROFILE_ID}?per_page=5", token, base=API_V5)
+        items = res.get("data") or []
+        item = next((i for i in items if isinstance(i, dict) and i.get("name")), None)
+    except Exception as e:
+        print(f"activity: skipped ({type(e).__name__})")
+        return False
+    if not item:
+        print("activity: feed empty; left as is")
+        return False
+    latest = {
+        "type": str(item.get("type", "")),
+        "name": str(item.get("name", "")),
+        "date": str(item.get("ownDate") or item.get("date") or "")[:10],
+    }
+    text = ("# Latest HTB activity, written daily by scripts/update-htb-stats.py.\n"
+            "# Shown on the homepage as \"currently hacking\".\n"
+            "latest:\n" + "".join(f"  {k}: {json.dumps(v)}\n" for k, v in latest.items()))
+    if ACTIVITY_YAML.exists() and ACTIVITY_YAML.read_text(encoding="utf-8") == text:
+        print("activity: unchanged")
+        return False
+    print(f"activity: {latest['type']} {latest['name']} ({latest['date']})")
+    if not dry_run:
+        ACTIVITY_YAML.write_text(text, encoding="utf-8")
+    return True
 
 
 def update_yaml(values, dry_run):
@@ -132,6 +166,7 @@ def main():
         else:
             print(f"level: API says {level}, below the current {cur}; left as is")
     update_yaml(values, args.dry_run)
+    update_activity(token, args.dry_run)
 
 
 if __name__ == "__main__":
