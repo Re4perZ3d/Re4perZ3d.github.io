@@ -26,3 +26,10 @@ main > article .prose { max-width: none; }
 .prose pre, .prose .highlight pre, .prose img, .cert-fig img { border-radius: 10px; }
 .btn, .hint, .share-btn, .chip, .code-copy, .lightbox button { border-radius: 8px; }
 .chip { border-radius: 999px; }
+
+/* ---- 15. sticky, frosted top bar; the dock slides away while you read ---- */
+.topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 13, 18, .78);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.dock { transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+.dock.dock-away { transform: translate(-50%, calc(100% + 24px)); opacity: 0; pointer-events: none; }
+html { scroll-padding-top: 4.5rem; }

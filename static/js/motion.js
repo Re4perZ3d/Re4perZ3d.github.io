@@ -97,3 +97,21 @@
     host.appendChild(btn);
   });
 })();
+
+// ---- 15. the dock slides away while scrolling down and returns on scroll up ----
+(function () {
+  var dock = document.querySelector(".dock");
+  var bar = document.querySelector(".read-progress");
+  if (bar) document.body.appendChild(bar); // keep the progress bar above the sticky top bar
+  if (!dock) return;
+  var lastY = window.scrollY, ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y > lastY + 4 && y > 240 && !nearBottom && !dock.contains(document.activeElement)) dock.classList.add("dock-away");
+    else if (y < lastY - 4 || nearBottom || y < 240) dock.classList.remove("dock-away");
+    lastY = y;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+})();
