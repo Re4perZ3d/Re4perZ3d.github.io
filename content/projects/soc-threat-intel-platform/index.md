@@ -5,9 +5,9 @@ side: "intel"
 summary: "Final-year project at Tunisia's National Cybersecurity Agency: an open-source SOC pipeline where Wazuh detects, Shuffle extracts IOCs, OpenCTI and VirusTotal enrich them, and a local Mistral 7B drafts the incident report. I deployed and integrated the detection and automation stack."
 tags: ["cti", "wazuh", "opencti", "shuffle", "soar", "automation"]
 ---
-**Final-year project (Applied License, Network & Security), 2024–2025**, hosted by **ANCS**, the Tunisian National Cybersecurity Agency. A two-person project with **Koussay Bedoui**, supervised by Mr. Chekib Hantous (ANCS) and Mrs. Rim Bouhouch.
+**Final-year project (Applied License, Network & Security), 2024–2025**, hosted by **ANCS**, the Tunisian National Cybersecurity Agency. Built as a two-person team.
 
-**My part:** I designed the end-to-end workflow and deployed, configured and integrated the SOC stack: Wazuh, Shuffle and OpenCTI on Azure, the Wazuh to Shuffle alert forwarding, the Shuffle enrichment playbook and the OpenCTI connectors. The **CTI Portal dashboard** (Next.js) was developed by my teammate; its code is at [leeeyo/soc-dashboard](https://github.com/leeeyo/soc-dashboard).
+**My part:** I designed the end-to-end workflow and deployed, configured and integrated the SOC stack: Wazuh, Shuffle and OpenCTI on Azure, the Wazuh to Shuffle alert forwarding, the Shuffle enrichment playbook and the OpenCTI connectors. The **CTI Portal dashboard** (Next.js) was developed by my teammate.
 
 ## Demo
 
