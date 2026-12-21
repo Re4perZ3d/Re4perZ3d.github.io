@@ -1,4 +1,4 @@
-// Subtle matrix rain background, with a burst hook the terminal can call.
+// Matrix rain, shown only when the terminal's `matrix` command calls the burst hook.
 (function () {
   var canvas = document.getElementById("matrix");
   if (!canvas) return;
@@ -30,23 +30,18 @@
       drops[i] += 1;
     }
     if (boost > 0) boost--;
+    else { stop(); ctx.clearRect(0, 0, w, h); }
   }
 
   var timer = null;
   function start() { if (!timer && !reduce) timer = setInterval(draw, 66); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
-  // pause when tab hidden
+  // The rain only runs during a burst from the terminal's `matrix` command,
+  // so the page stays still (and the CPU idle) the rest of the time.
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stop(); else start();
+    if (document.hidden) stop(); else if (boost > 0) start();
   });
-
-  if (reduce) {
-    // one static frame, very faint
-    ctx.fillStyle = "rgba(10,13,18,1)"; ctx.fillRect(0, 0, w, h);
-  } else {
-    start();
-  }
 
   // terminal hook: intensify the rain for a few seconds
   window.__matrixBurst = function () {

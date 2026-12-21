@@ -1,4 +1,5 @@
-<div class="term-wrap">
+<div class="term-wrap" id="termWrap" hidden>
+  <script>try{if(sessionStorage.getItem("termOpen")==="1")document.getElementById("termWrap").hidden=false}catch(e){}</script>
   <form class="term" id="term" autocomplete="off" aria-label="Interactive terminal">
     <label class="term-line">
       {{ partial "prompt.html" "~" }}

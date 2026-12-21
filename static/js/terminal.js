@@ -172,3 +172,28 @@ document.querySelectorAll("[data-copy-url]").forEach(function (btn) {
     }
   });
 });
+
+// ---- 13. the terminal bar stays folded away until asked for ----
+// The >_ button in the top bar, or the ` key, opens it; Esc closes it.
+// The open state carries over between pages for the rest of the visit.
+(function () {
+  var wrap = document.getElementById("termWrap");
+  var btn = document.getElementById("termToggle");
+  var input = document.getElementById("term-in");
+  if (!wrap || !btn) return;
+  function set(open, focus) {
+    wrap.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.classList.toggle("on", open);
+    try { sessionStorage.setItem("termOpen", open ? "1" : "0"); } catch (e) {}
+    if (open && focus && input) input.focus();
+    if (!open && focus) btn.focus();
+  }
+  set(!wrap.hidden, false);
+  btn.addEventListener("click", function () { set(wrap.hidden, true); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (e.key === "`" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); set(true, true); }
+    else if (e.key === "Escape" && !wrap.hidden && (t === input || wrap.contains(t))) { set(false, true); }
+  });
+})();

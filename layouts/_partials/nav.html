@@ -6,6 +6,7 @@
       {{ range site.Menus.main }}
       <li><a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
+      <li><button type="button" class="term-toggle" id="termToggle" aria-expanded="false" aria-controls="termWrap" title="Open the terminal (shortcut: `)"><span aria-hidden="true">&gt;_</span><span class="sr-only">Terminal</span></button></li>
       {{ with site.Params.resume }}<li><a class="resume" href="{{ . | relURL }}">resume.pdf</a></li>{{ end }}
     </ul>
   </nav>

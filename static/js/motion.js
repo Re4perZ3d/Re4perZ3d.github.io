@@ -81,16 +81,37 @@
         btn.classList.add("done");
         setTimeout(function () { btn.textContent = "copy"; btn.classList.remove("done"); }, 1600);
       };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      } else {
+      var legacy = function () {
         var ta = document.createElement("textarea");
         ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
         document.body.removeChild(ta);
-      }
+        if (ok) done();
+        else { btn.textContent = "copy failed"; setTimeout(function () { btn.textContent = "copy"; }, 1800); }
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy);
+      else legacy();
     });
     host.appendChild(btn);
   });
+})();
+
+// ---- 15. the dock slides away while scrolling down and returns on scroll up ----
+(function () {
+  var dock = document.querySelector(".dock");
+  var bar = document.querySelector(".read-progress");
+  if (bar) document.body.appendChild(bar); // keep the progress bar above the sticky top bar
+  if (!dock) return;
+  var lastY = window.scrollY, ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y > lastY + 4 && y > 240 && !nearBottom && !dock.contains(document.activeElement)) dock.classList.add("dock-away");
+    else if (y < lastY - 4 || nearBottom || y < 240) dock.classList.remove("dock-away");
+    lastY = y;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 })();

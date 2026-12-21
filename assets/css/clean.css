@@ -1,0 +1,35 @@
+/* ==== Clean pass: calmer background, solid reading surfaces, less chrome ==== */
+
+/* ---- 12. calm background: one still, dimmed wallpaper; no rain, scanlines or embers ---- */
+.bg-wallpaper { opacity: .38; filter: saturate(1) contrast(1); transform: none; }
+.bg-overlay { background:
+  linear-gradient(180deg, rgba(10,13,18,.35) 0%, rgba(10,13,18,.70) 50%, var(--bg) 100%); }
+.matrix { opacity: 0; }
+.matrix.loud { opacity: .5; }
+
+/* ---- 13. terminal bar folded away behind the >_ button in the top bar ---- */
+.term-wrap[hidden] { display: none; }
+.term-toggle { font: inherit; font-weight: 600; line-height: 1; color: var(--green); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; padding: .3rem .5rem; transition: border-color .15s ease, background .15s ease; }
+.term-toggle:hover, .term-toggle.on { border-color: var(--green); background: rgba(158, 206, 106, .08); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---- 14. solid, rounded reading surfaces ---- */
+:root { --surface: rgba(16, 20, 28, .9); --radius: 12px; }
+main > article { max-width: calc(78ch + 4.5rem); margin-inline: auto; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px -32px rgba(0, 0, 0, .9); }
+main > article .prose { max-width: none; }
+.prose p, .prose li { line-height: 1.75; }
+.card, .proj, .cat-card, .exp, .stats, .toc, .shot, .ls, .lb-img { border-radius: var(--radius); }
+.ls { overflow: hidden; background: var(--surface); }
+.stats { background: var(--surface); }
+.prose pre, .prose .highlight pre, .prose img, .cert-fig img { border-radius: 10px; }
+.btn, .hint, .share-btn, .chip, .code-copy, .lightbox button { border-radius: 8px; }
+.chip { border-radius: 999px; }
+
+/* ---- 15. sticky, frosted top bar; the dock slides away while you read ---- */
+.topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 13, 18, .78);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.dock { transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+.dock.dock-away { transform: translate(-50%, calc(100% + 24px)); opacity: 0; pointer-events: none; }
+html { scroll-padding-top: 4.5rem; }
