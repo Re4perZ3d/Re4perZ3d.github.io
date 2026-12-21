@@ -35,11 +35,45 @@
       .filter(Boolean).join(" · ");
   }
 
+  // 29. Edit these lines to change what whoami and cat cv.txt print.
+  var WHOAMI = [
+    "reaper (Mohamed Bayrem Bane)",
+    "SOC analyst in Tunisia with a strong offensive-security side.",
+    "I investigate attacks in the SOC, then run them in the lab:",
+    "attack -> detect -> validate -> improve.",
+    "",
+    "more: 'cat cv.txt' · 'neofetch' · 'cd whoami'"
+  ];
+  var CV = [
+    "== cv.txt ==",
+    "",
+    "NOW",
+    "  SOC Analyst L1, Raise Guard (Nov 2025 ->)",
+    "    Sentinel · Defender XDR · Elastic triage and investigation",
+    "  Engineering student, Networks & Security, TEK-UP (2025-2028)",
+    "  Tech team, Securinets TEK-UP (forensics/network challenges, workshops)",
+    "",
+    "BEFORE",
+    "  Bachelor, Network Security, ISETCOM (2022-2025, high honors)",
+    "  Final-year project at ANCS: open-source SOC",
+    "    (Wazuh, OpenCTI, Shuffle, AI-assisted reporting)",
+    "",
+    "CERTS",
+    "  eCDFP · eAIS · eCTHP · eCIR · CRTP · eCPPTv3 · eJPTv3",
+    "",
+    "CTF (team no!dea)",
+    "  1st: CrackoutCTF 2025 · DarkNetsCTF 2025 · Darkest Hour CTF 2026",
+    "  14 / 2,893: Hack The Boo 2025 (solo)",
+    "",
+    "full pdf: type 'resume'"
+  ];
+
   var commands = {
     help: function () {
       print([
         "commands:",
         "  whoami · neofetch     who is behind this site",
+        "  cat cv.txt            short CV (full page: cd whoami)",
         "  ls [dir] · cd <dir>   list / open a section",
         "  cat <name>            open a post by name",
         "  open <section>        jump here (ctf, projects, certs, stats)",
@@ -52,7 +86,8 @@
         "  banner · date · history · clear"
       ].join("\n"));
     },
-    whoami: function () { go(base("whoami")); },
+    // 29. whoami / cat cv.txt print here; the wording lives in WHOAMI and CV below
+    whoami: function () { print(WHOAMI.join("\n")); },
     neofetch: function () {
       print([
         "        ▄▄▄        reaper@re4perz3d",
@@ -82,6 +117,7 @@
     cat: function (a) {
       var q = a.join(" ").toLowerCase().replace(/\.md$/, "");
       if (!q) { print("usage: cat <name>"); return; }
+      if (q === "cv.txt" || q === "cv" || q === "resume.txt") { print(CV.join("\n")); return; }
       var hit = data.pages.filter(function (p) { return p.title.toLowerCase().indexOf(q) > -1 || p.url.toLowerCase().indexOf(q) > -1; })[0];
       if (hit) go(hit.url); else print("cat: " + q + ": No such file", "err");
     },
