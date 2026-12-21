@@ -1,0 +1,8 @@
+/* ==== Clean pass: calmer background, solid reading surfaces, less chrome ==== */
+
+/* ---- 12. calm background: one still, dimmed wallpaper; no rain, scanlines or embers ---- */
+.bg-wallpaper { opacity: .38; filter: saturate(1) contrast(1); transform: none; }
+.bg-overlay { background:
+  linear-gradient(180deg, rgba(10,13,18,.35) 0%, rgba(10,13,18,.70) 50%, var(--bg) 100%); }
+.matrix { opacity: 0; }
+.matrix.loud { opacity: .5; }
