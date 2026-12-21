@@ -16,7 +16,7 @@
 
 /* ---- 14. solid, rounded reading surfaces ---- */
 :root { --surface: rgba(16, 20, 28, .9); --radius: 12px; }
-main > article { max-width: calc(78ch + 4.5rem); padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--surface);
+main > article { max-width: calc(78ch + 4.5rem); margin-inline: auto; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--surface);
   border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px -32px rgba(0, 0, 0, .9); }
 main > article .prose { max-width: none; }
 .prose p, .prose li { line-height: 1.75; }
