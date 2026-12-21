@@ -39,7 +39,7 @@
   <link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
   <link rel="preload" href="{{ "fonts/jetbrains-mono-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/jetbrains-mono-extrabold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  {{ with slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") (resources.Get "css/motion.css") (resources.Get "css/clean.css") | resources.Concat "css/main.css" | minify | fingerprint }}
+  {{ with slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") (resources.Get "css/motion.css") (resources.Get "css/clean.css") (resources.Get "css/fun.css") | resources.Concat "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
@@ -82,6 +82,7 @@
   <script src="{{ "js/terminal.js" | relURL }}" defer></script>
   <script src="{{ "js/effects.js" | relURL }}" defer></script>
   <script src="{{ "js/motion.js" | relURL }}" defer></script>
+  <script src="{{ "js/domain.js" | relURL }}" defer></script>
   <script src="{{ "js/search.js" | relURL }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" defer></script>
   {{ if $bgm }}<script src="{{ "js/music.js" | relURL }}" defer></script>{{ end }}
   {{ if .IsHome }}<script src="{{ "js/intro.js" | relURL }}" defer></script>

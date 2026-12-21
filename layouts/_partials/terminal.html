@@ -15,7 +15,7 @@
     {{- dict "pages" $pages "github" site.Params.github "linkedin" site.Params.linkedin "htb" site.Params.hackthebox "email" site.Params.email "resume" (site.Params.resume | relURL) "name" site.Params.name "htbStats" (hugo.Data.stats.htb) | jsonify | safeJS -}}
   </script>
   <div class="term-hints" aria-label="Quick commands">
-    {{ range slice "help" "neofetch" "ctf" "projects" "matrix" "social" }}
+    {{ range slice "help" "neofetch" "search" "matrix" "domain expansion" "social" }}
     <button type="button" class="hint" data-term-run="{{ . }}">{{ . }}</button>
     {{ end }}
   </div>

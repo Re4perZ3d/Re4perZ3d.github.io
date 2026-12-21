@@ -46,6 +46,7 @@
         "  ctf · certs           jump to that section",
         "  search <words>        search every writeup and article",
         "  matrix                enter the matrix",
+        "  domain expansion      ...try it",
         "  social · resume       links",
         "  banner · date · history · clear"
       ].join("\n"));
@@ -98,6 +99,16 @@
       else print("search: not available here", "err");
     },
     grep: function (a) { commands.search(a.filter(function (x) { return x.charAt(0) !== "-"; })); },
+    domain: function (a) {
+      var arg = (a[0] || "").toLowerCase();
+      if (arg && arg !== "expansion") { print("domain: did you mean 'domain expansion'?", "err"); return; }
+      print("Domain Expansion: Infinite Void.");
+      if (window.__domainExpansion) {
+        var r = input.getBoundingClientRect();
+        window.__domainExpansion({ x: r.left + 40, y: r.top + r.height / 2 });
+      }
+    },
+    expand: function () { commands.domain(["expansion"]); },
     matrix: function () {
       print("Wake up, Neo... the matrix has you.");
       if (window.__matrixBurst) window.__matrixBurst();
