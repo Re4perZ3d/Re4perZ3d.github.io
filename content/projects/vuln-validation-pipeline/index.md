@@ -113,3 +113,5 @@ Run end to end against the four-VM lab, on two independent model providers (Goog
 ## Stack
 
 Python · SQLite (WAL) · asyncio worker under systemd · NVD, CISA KEV and OSV.dev APIs · Google Gemini (google-genai) and OpenAI · Flask and Jinja2 dashboard · VirtualBox snapshots · SSH forced commands and short-lived keys · Kali Linux · Windows target with a PowerShell agent · Wazuh
+
+**Source:** [Re4perZ3d/continuous-adversary](https://github.com/Re4perZ3d/continuous-adversary) on GitHub
