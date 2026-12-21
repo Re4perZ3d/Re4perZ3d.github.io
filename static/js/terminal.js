@@ -27,6 +27,14 @@
   }
   function base(p) { return "/" + p.replace(/^~?\/?/, "").replace(/\/$/, "") + "/"; }
 
+  // HTB line for neofetch, read from data/stats.yaml so it never goes stale
+  function htbLine() {
+    var st = {};
+    (data.htbStats || []).forEach(function (r) { st[r.key] = r.value; });
+    return [st.rank, st.level && "lvl " + st.level, st.machines && st.machines + " machines", st.sherlocks && st.sherlocks + " sherlocks"]
+      .filter(Boolean).join(" · ");
+  }
+
   var commands = {
     help: function () {
       print([
@@ -36,7 +44,10 @@
         "  cat <name>            open a post by name",
         "  open <section>        jump here (ctf, projects, certs, stats)",
         "  ctf · certs           jump to that section",
+        "  search <words>        search every writeup and article",
         "  matrix                enter the matrix",
+        "  domain expansion      ...try it",
+        "  pet · buddy off       nyx the cat",
         "  social · resume       links",
         "  banner · date · history · clear"
       ].join("\n"));
@@ -50,7 +61,7 @@
         "     ███   ███     employer Raise Guard",
         "     ▀███▄███▀     study    TEK-UP (eng., grad 2028)",
         "       ▀█▀         certs    eCDFP · eAIS · eCTHP · eCIR · CRTP · eCPPT · eJPT",
-        "                   htb      Prodigy · lvl 79 · 42 machines",
+        "                   htb      " + htbLine(),
         "                   team     no!dea",
         "                   shell    type 'help'"
       ].join("\n"));
@@ -84,6 +95,28 @@
     ctf: function () { commands.open(["ctf"]); },
     certs: function () { commands.open(["certs"]); },
     projects: function () { commands.open(["projects"]); },
+    search: function (a) {
+      if (window.__siteSearch) window.__siteSearch(a.join(" "));
+      else print("search: not available here", "err");
+    },
+    grep: function (a) { commands.search(a.filter(function (x) { return x.charAt(0) !== "-"; })); },
+    domain: function (a) {
+      var arg = (a[0] || "").toLowerCase();
+      if (arg && arg !== "expansion") { print("domain: did you mean 'domain expansion'?", "err"); return; }
+      print("Domain Expansion: Infinite Void.");
+      if (window.__domainExpansion) {
+        var r = input.getBoundingClientRect();
+        window.__domainExpansion({ x: r.left + 40, y: r.top + r.height / 2 });
+      }
+    },
+    pet: function () {
+      if (window.__buddyCall) { window.__buddyCall(); print("*purr*"); }
+    },
+    buddy: function (a) {
+      if ((a[0] || "").toLowerCase() === "off") { if (window.__buddyAway) window.__buddyAway(); print("nyx went to sleep somewhere else. 'pet' brings her back."); }
+      else commands.pet();
+    },
+    expand: function () { commands.domain(["expansion"]); },
     matrix: function () {
       print("Wake up, Neo... the matrix has you.");
       if (window.__matrixBurst) window.__matrixBurst();

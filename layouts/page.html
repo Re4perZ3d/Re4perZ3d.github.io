@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ if in (slice "writeups" "articles" "projects" "cheatsheets") .Section }}<div class="read-progress" aria-hidden="true"></div>{{ end }}
-<article>
-  <p class="cmd">{{ partial "prompt.html" (printf "~/%s" .Section) }}cat {{ .File.ContentBaseName }}.md</p>
+<article data-pagefind-body>
+  <p class="cmd" data-pagefind-ignore>{{ partial "prompt.html" (printf "~/%s" .Section) }}cat {{ .File.ContentBaseName }}.md</p>
   <header class="post-head">
     <h1>{{ .Title }}</h1>
     <p class="meta">
@@ -12,14 +12,14 @@
     {{ with .Params.tags }}<ul class="tags">{{ range . }}<li><a href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a></li>{{ end }}</ul>{{ end }}
     {{ if in (slice "writeups" "articles" "projects" "cheatsheets") .Section }}
     {{ $url := .Permalink }}
-    <div class="share">
+    <div class="share" data-pagefind-ignore>
       <span class="share-label">$ share</span>
       <button type="button" class="share-btn copy" data-copy-url="{{ $url }}" aria-label="Copy link">copy link</button>
     </div>
     {{ end }}
   </header>
   {{ if and (gt .WordCount 400) (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
-  <details class="toc"><summary>contents</summary>{{ .TableOfContents }}</details>
+  <details class="toc" data-pagefind-ignore><summary>contents</summary>{{ .TableOfContents }}</details>
   {{ end }}
   <div class="prose">{{ .Content }}</div>
 </article>

@@ -6,6 +6,7 @@
       {{ range site.Menus.main }}
       <li><a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
+      <li><button type="button" class="search-open" id="searchOpen" aria-haspopup="dialog" title="Search (shortcut: /)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>search</span><kbd>/</kbd></button></li>
       <li><button type="button" class="term-toggle" id="termToggle" aria-expanded="false" aria-controls="termWrap" title="Open the terminal (shortcut: `)"><span aria-hidden="true">&gt;_</span><span class="sr-only">Terminal</span></button></li>
       {{ with site.Params.resume }}<li><a class="resume" href="{{ . | relURL }}">resume.pdf</a></li>{{ end }}
     </ul>

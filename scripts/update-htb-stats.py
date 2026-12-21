@@ -5,9 +5,10 @@ Refresh the HTB counts in data/stats.yaml from the official HTB API (v4).
 Auth: HTB App Token in the HTB_API_TOKEN environment variable (never written
 to disk or printed). Stdlib only.
 
-Updated rows: machines, sherlocks, challenges.
-Left alone on purpose: rank, level (the API's rank/progress fields do not
-match the values shown on the site) and the season row (manual edit).
+Updated rows: machines, sherlocks, challenges, and level when the profile
+response carries a level field (see find_level). Left alone on purpose: rank
+(the API's rank field does not match the value shown on the site) and the
+season row (manual edit).
 
 Usage:
     HTB_API_TOKEN=... python3 scripts/update-htb-stats.py [--dry-run] [--debug]
@@ -47,6 +48,31 @@ def dig(obj, path):
     for k in path:
         obj = obj[k]
     return obj
+
+
+LEVEL_KEYS = ("level", "current_level", "user_level", "xp_level", "profile_level")
+
+
+def find_level(profile):
+    """Return the profile level as an int, or None if the response has none.
+
+    HTB's level/XP system is newer than the community API docs, so look for a
+    level-like key on the profile and one level down (e.g. {"xp": {"level": 82}}).
+    """
+    candidates = [profile] + [v for v in profile.values() if isinstance(v, dict)]
+    for obj in candidates:
+        for key in LEVEL_KEYS:
+            val = obj.get(key)
+            if isinstance(val, str) and val.isdigit():
+                val = int(val)
+            if isinstance(val, int) and not isinstance(val, bool) and 1 <= val <= 1000:
+                return val
+    return None
+
+
+def current_value(key):
+    m = re.search(r'- \{ key: "' + re.escape(key) + r'",\s*value: "([^"]*)"', STATS_YAML.read_text(encoding="utf-8"))
+    return m.group(1) if m else None
 
 
 def update_yaml(values, dry_run):
@@ -92,6 +118,19 @@ def main():
         if not isinstance(val, int) or val < 0:
             sys.exit(f"{key}: unexpected value {val!r}; no changes made")
         values[key] = val
+
+    # Level: optional. Never fail the run over it, and never move it backwards.
+    basic = cache.get(ENDPOINTS["machines"][0], {}).get("profile", {})
+    level = find_level(basic) if isinstance(basic, dict) else None
+    if level is None:
+        print("level: no level field in the profile response; left as is. "
+              "Profile keys: " + ", ".join(sorted(basic)) if isinstance(basic, dict) else "level: profile missing")
+    else:
+        cur = current_value("level")
+        if cur is None or not cur.isdigit() or level >= int(cur):
+            values["level"] = level
+        else:
+            print(f"level: API says {level}, below the current {cur}; left as is")
     update_yaml(values, args.dry_run)
 
 

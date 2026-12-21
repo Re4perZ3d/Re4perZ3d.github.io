@@ -39,7 +39,7 @@
   <link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | relURL }}">
   <link rel="preload" href="{{ "fonts/jetbrains-mono-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/jetbrains-mono-extrabold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  {{ with slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") (resources.Get "css/motion.css") (resources.Get "css/clean.css") | resources.Concat "css/main.css" | minify | fingerprint }}
+  {{ with slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") (resources.Get "css/motion.css") (resources.Get "css/clean.css") (resources.Get "css/fun.css") | resources.Concat "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
@@ -59,6 +59,17 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  <dialog class="search-dlg" id="searchDlg" aria-label="Search the site">
+    <form method="dialog" class="search-box" role="search" onsubmit="return false">
+      <label class="search-line">
+        {{ partial "prompt.html" "~" }}<span class="search-cmd">grep -ri</span>
+        <input id="searchIn" type="search" autocomplete="off" spellcheck="false" placeholder="kerberoasting, sherlock, volatility…" aria-label="Search writeups, articles and projects">
+      </label>
+      <button type="button" class="search-close" id="searchClose" aria-label="Close search">esc</button>
+    </form>
+    <p class="search-status" id="searchStatus" aria-live="polite"></p>
+    <ol class="search-results" id="searchResults"></ol>
+  </dialog>
   {{ partial "dock.html" . }}
   {{- $bgm := fileExists "static/audio/bgm.mp3" }}
   {{- if $bgm }}
@@ -71,10 +82,16 @@
   <script src="{{ "js/terminal.js" | relURL }}" defer></script>
   <script src="{{ "js/effects.js" | relURL }}" defer></script>
   <script src="{{ "js/motion.js" | relURL }}" defer></script>
+  <script src="{{ "js/domain.js" | relURL }}" defer></script>
+  <script src="{{ "js/buddy.js" | relURL }}" defer></script>
+  <script src="{{ "js/search.js" | relURL }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" defer></script>
   {{ if $bgm }}<script src="{{ "js/music.js" | relURL }}" defer></script>{{ end }}
   {{ if .IsHome }}<script src="{{ "js/intro.js" | relURL }}" defer></script>
   <script src="{{ "js/hero.js" | relURL }}" defer></script>
   <script src="{{ "js/gallery.js" | relURL }}" defer></script>{{ end }}
   {{ block "scripts" . }}{{ end }}
+  {{- if hugo.IsProduction }}
+  <script data-goatcounter="https://re4perz3d.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {{- end }}
 </body>
 </html>
