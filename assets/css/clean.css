@@ -6,3 +6,10 @@
   linear-gradient(180deg, rgba(10,13,18,.35) 0%, rgba(10,13,18,.70) 50%, var(--bg) 100%); }
 .matrix { opacity: 0; }
 .matrix.loud { opacity: .5; }
+
+/* ---- 13. terminal bar folded away behind the >_ button in the top bar ---- */
+.term-wrap[hidden] { display: none; }
+.term-toggle { font: inherit; font-weight: 600; line-height: 1; color: var(--green); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; padding: .3rem .5rem; transition: border-color .15s ease, background .15s ease; }
+.term-toggle:hover, .term-toggle.on { border-color: var(--green); background: rgba(158, 206, 106, .08); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
