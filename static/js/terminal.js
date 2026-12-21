@@ -47,6 +47,7 @@
         "  search <words>        search every writeup and article",
         "  matrix                enter the matrix",
         "  domain expansion      ...try it",
+        "  pet · buddy off       nyx the cat",
         "  social · resume       links",
         "  banner · date · history · clear"
       ].join("\n"));
@@ -107,6 +108,13 @@
         var r = input.getBoundingClientRect();
         window.__domainExpansion({ x: r.left + 40, y: r.top + r.height / 2 });
       }
+    },
+    pet: function () {
+      if (window.__buddyCall) { window.__buddyCall(); print("*purr*"); }
+    },
+    buddy: function (a) {
+      if ((a[0] || "").toLowerCase() === "off") { if (window.__buddyAway) window.__buddyAway(); print("nyx went to sleep somewhere else. 'pet' brings her back."); }
+      else commands.pet();
     },
     expand: function () { commands.domain(["expansion"]); },
     matrix: function () {
