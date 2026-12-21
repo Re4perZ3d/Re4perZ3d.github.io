@@ -184,3 +184,9 @@ html.dx-on main, html.dx-on .footer { filter: blur(6px) brightness(.5); transfor
 .hacking { margin: .35rem 0 0; color: var(--green, #7ee787); font-size: .92em; }
 .hacking a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .hacking a:hover { color: var(--cyan, #5ee7ff); }
+
+/* ---- 31. mute button inside the Domain Expansion ---- */
+.dx-mute { position: absolute; top: 20px; right: 20px; z-index: 1; font: inherit; font-size: .8rem; color: #eef4ff; cursor: pointer;
+  background: rgba(8, 10, 22, .6); border: 1px solid rgba(200, 220, 255, .35); border-radius: 999px; padding: .5rem 1rem; }
+.dx-mute:hover, .dx-mute:focus-visible { border-color: var(--cyan); outline: none; }
+.dx.out .dx-mute { opacity: 0; }

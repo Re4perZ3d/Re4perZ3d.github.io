@@ -110,8 +110,19 @@
     voidEl.appendChild(hint);
     voidEl.appendChild(btn);
 
+    // 31. sound, with a mute button that stays available from the first second
+    var snd = window.__dxSound && window.__dxSound.supported ? window.__dxSound : null, mute = null;
+    if (snd) {
+      mute = el("button", "dx-mute");
+      mute.type = "button";
+      var label = function () { mute.textContent = snd.muted() ? "sound: off" : "sound: on"; };
+      label();
+      mute.addEventListener("click", function () { snd.setMuted(!snd.muted()); label(); });
+    }
+
     root.appendChild(call);
     root.appendChild(voidEl);
+    if (mute) root.appendChild(mute);
     document.body.appendChild(root);
     document.documentElement.classList.add("dx-on");
 
@@ -120,6 +131,7 @@
     var prevFocus = document.activeElement;
     function later(fn, ms) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
 
+    if (snd) snd.open(reduce ? 0 : 1.3);
     requestAnimationFrame(function () { root.classList.add("s1"); });   // the call
     later(function () { root.classList.add("s2"); stop = starfield(canvas); }, 1300);  // the void opens
     later(function () { root.classList.add("s3"); btn.focus({ preventScroll: true }); }, 2300); // inside
@@ -130,6 +142,7 @@
       timers.forEach(clearTimeout);
       document.removeEventListener("keydown", onKey, true);
       root.classList.add("out");
+      if (snd) snd.close();
       setTimeout(function () {
         if (stop) stop();
         root.remove();
@@ -140,7 +153,7 @@
     }
     function onKey(e) {
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); release(); }
-      else if (e.key === "Tab") { e.preventDefault(); btn.focus(); }
+      else if (e.key === "Tab") { e.preventDefault(); (mute && document.activeElement === btn ? mute : btn).focus(); }
     }
     document.addEventListener("keydown", onKey, true);
     btn.addEventListener("click", release);
