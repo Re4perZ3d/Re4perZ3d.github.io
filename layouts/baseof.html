@@ -85,6 +85,7 @@
   <script src="{{ partial "js.html" "domain" }}" defer></script>
   <script src="{{ partial "js.html" "buddy" }}" defer></script>
   <script src="{{ partial "js.html" "konami" }}" defer></script>
+  {{ if and (not .IsPage) (in (slice "writeups" "certs") .Section) }}<script src="{{ partial "js.html" "filters" }}" defer></script>{{ end }}
   <script src="{{ partial "js.html" "search" }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" defer></script>
   {{ if $bgm }}<script src="{{ partial "js.html" "music" }}" defer></script>{{ end }}
   {{ if .IsHome }}<script src="{{ partial "js.html" "intro" }}" defer></script>

@@ -1,0 +1,43 @@
+{{- /* Filter chips for a list of writeups. A group only shows when the list
+       has at least two different values for it. Within a group chips are OR,
+       across groups AND (assets/js/filters.js). */ -}}
+{{- $pages := . -}}
+{{- $types := slice }}{{ $oses := slice }}{{ $diffs := slice }}{{ $sides := dict }}{{ $tagCount := dict }}{{ $years := slice -}}
+{{- $skip := slice "htb-machine" "htb-sherlock" "vulnlab" -}}
+{{- range $pages -}}
+  {{- $m := partial "writeup-meta.html" . -}}
+  {{- $types = $types | append $m.type -}}
+  {{- with $m.os }}{{ $oses = $oses | append . }}{{ end -}}
+  {{- with $m.diff }}{{ $diffs = $diffs | append . }}{{ end -}}
+  {{- $sides = merge $sides (dict $m.side $m.sideLabel) -}}
+  {{- $years = $years | append (.Date.Format "2006") -}}
+  {{- range .Params.tags }}{{ if not (in $skip .) }}{{ $tagCount = merge $tagCount (dict . (add (index $tagCount . | default 0) 1)) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $topTags := slice -}}
+{{- $sorted := slice }}{{ range $k, $v := $tagCount }}{{ $sorted = $sorted | append (dict "k" $k "v" $v) }}{{ end -}}
+{{- range first 10 (sort $sorted "v" "desc") }}{{ if gt .v 1 }}{{ $topTags = $topTags | append .k }}{{ end }}{{ end -}}
+{{- $diffOrder := slice "Easy" "Medium" "Hard" "Insane" -}}
+{{- $diffVals := slice }}{{ range $diffOrder }}{{ if in $diffs . }}{{ $diffVals = $diffVals | append . }}{{ end }}{{ end -}}
+{{- $groups := slice
+  (dict "key" "type" "label" "type" "vals" ($types | uniq | sort))
+  (dict "key" "os" "label" "os" "vals" ($oses | uniq | sort))
+  (dict "key" "diff" "label" "difficulty" "vals" $diffVals)
+  (dict "key" "side" "label" "side" "vals" (slice) "map" $sides)
+  (dict "key" "year" "label" "year" "vals" ($years | uniq | sort | collections.Reverse))
+  (dict "key" "tag" "label" "tag" "vals" $topTags) -}}
+<form class="filters" data-filters aria-label="Filter writeups" onsubmit="return false">
+  <p class="filters-cmd"><span class="p-dim">$ </span>find . -type f <span class="filters-q" data-filter-q></span></p>
+  {{- range $groups }}
+  {{- $g := . }}
+  {{- $vals := .vals }}{{ if .map }}{{ $vals = slice }}{{ range $k, $v := .map }}{{ $vals = $vals | append $k }}{{ end }}{{ end }}
+  {{- if ge (len $vals) 2 }}
+  <div class="filter-group" role="group" aria-label="{{ .label }}">
+    <span class="filter-label">-{{ .label }}</span>
+    {{- range $vals }}
+    <button type="button" class="filter-chip{{ if $g.map }} side-{{ . }}{{ end }}" data-fk="{{ $g.key }}" data-fv="{{ . | urlize }}" aria-pressed="false">{{ if $g.map }}{{ index $g.map . }}{{ else }}{{ . }}{{ end }}</button>
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- end }}
+  <p class="filter-status"><span data-filter-count></span> <button type="button" class="filter-clear" data-filter-clear hidden>clear filters</button></p>
+</form>

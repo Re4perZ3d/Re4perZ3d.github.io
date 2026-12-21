@@ -1,0 +1,21 @@
+{{- /* Facts about one writeup, shared by the cards and the filters.
+       Machine writeups (HTB and VulnLab boxes) carry a hand-written stat line
+       as the first line of the body ("**Box:** X · **OS:** Z · **Difficulty:** W");
+       OS and difficulty are read from it so the data lives in one place. */ -}}
+{{- $sec := path.Base .Parent.RelPermalink -}}
+{{- $isMachine := or (eq $sec "htb-machines") (eq $sec "vulnlab-machines") -}}
+{{- $type := "CTF challenge" -}}
+{{- $platform := .Parent.Title -}}
+{{- if eq $sec "htb-machines" }}{{ $type = "Machine" }}{{ $platform = "HackTheBox" }}
+{{- else if eq $sec "vulnlab-machines" }}{{ $type = "Machine" }}{{ $platform = "VulnLab" }}
+{{- else if eq $sec "htb-sherlocks" }}{{ $type = "Sherlock" }}{{ $platform = "HTB Sherlock" }}{{ end -}}
+{{- $os := "" }}{{ $diff := "" -}}
+{{- if $isMachine -}}
+  {{- $plain := .Plain -}}
+  {{- with findRE `OS:\s*[^·]+` $plain 1 }}{{ $os = index . 0 | strings.TrimPrefix "OS:" | strings.TrimSpace }}{{ end -}}
+  {{- if strings.HasPrefix $os "Windows" }}{{ $os = "Windows" }}{{ else if strings.HasPrefix $os "Linux" }}{{ $os = "Linux" }}{{ end -}}
+  {{- with findRE `Difficulty:\s*[A-Za-z]+` $plain 1 }}{{ $diff = index . 0 | strings.TrimPrefix "Difficulty:" | strings.TrimSpace }}{{ end -}}
+{{- end -}}
+{{- $sides := dict "red" "Red team" "blue" "Blue team / DFIR" "purple" "Purple team" "intel" "Threat intel" -}}
+{{- $side := .Params.side | default "blue" -}}
+{{- return dict "type" $type "platform" $platform "os" $os "diff" $diff "isMachine" $isMachine "side" $side "sideLabel" (index $sides $side | default $side) "authored" (in (.Params.tags | default slice) "authored") -}}

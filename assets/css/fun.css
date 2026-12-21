@@ -155,3 +155,23 @@ html.dx-on main, html.dx-on .footer { filter: blur(6px) brightness(.5); transfor
 .kc.win .kc-box { border-color: #9ece6a; box-shadow: 0 0 50px -10px rgba(158, 206, 106, .6); }
 @keyframes kc-glitch { 0% { transform: translateX(-4px) skewX(4deg); filter: hue-rotate(40deg); } 50% { transform: translateX(3px); } 100% { transform: none; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .kc.on .kc-box { animation: none; } }
+
+/* ---- 27. filters for writeups and certs ---- */
+.filters { margin: 0 0 1.25rem; padding: .85rem 1rem; background: var(--surface, var(--panel)); border: 1px solid var(--line); border-radius: 12px; }
+.filters-cmd { margin: 0 0 .6rem; color: var(--fg); font-size: .9rem; }
+.filters-q { color: var(--yellow); }
+.filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .35rem 0; }
+.filter-label { color: var(--dim); font-size: .8rem; min-width: 11ch; }
+.filter-chip { font: inherit; font-size: .78rem; color: var(--fg-soft); background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  padding: .2rem .7rem; cursor: pointer; transition: border-color .15s ease, color .15s ease, background .15s ease; }
+.filter-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+.filter-chip[aria-pressed="true"], .filter-chip[aria-pressed="true"]:hover { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+.filter-chip.side-red[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+.filter-chip.side-blue[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
+.filter-chip.side-purple[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); }
+.filter-chip.side-intel[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); }
+.filter-status { margin: .6rem 0 0; color: var(--dim); font-size: .78rem; }
+.filter-clear { font: inherit; font-size: .78rem; color: var(--cyan); background: none; border: 0; padding: 0; margin-left: .5rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+[data-filter-item][hidden] { display: none !important; }
+.all-h { margin-top: 2.5rem; }
+@media (max-width: 560px) { .filter-label { min-width: 100%; } }
