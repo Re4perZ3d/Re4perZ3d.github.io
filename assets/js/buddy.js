@@ -1,7 +1,8 @@
-// ---- 23. Nyx, the cat buddy ----
-// Sits in the bottom-left corner, follows the cursor with her eyes, blinks,
-// falls asleep when you go quiet, and talks when you pet her (click). The ×
-// sends her away for good on this browser; `pet` in the terminal calls her back.
+// ---- 23 + 25. Nyx, the cyber cat ----
+// A hooded, neon-eyed cat that strolls along the bottom of the screen, sits,
+// follows the cursor with her eyes, naps when you go quiet, and talks when you
+// pet her (click). The matrix command gives her shades. The × sends her away
+// on this browser; `pet` in the terminal calls her back.
 (function () {
   var NAME = "nyx";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,7 +25,10 @@
     "my favorite port is 4444. don't tell blue team.",
     "press / to search. I'll wait.",
     "BloodHound? I prefer BloodCat.",
-    "*knocks your payload off the table*"
+    "*knocks your payload off the table*",
+    "I patrol this page so the SOC doesn't have to.",
+    "follow the white rabbit? I ate it.",
+    "nine lives, zero CVEs."
   ];
   var SECTION_HELLO = {
     writeups: "good pick. grab a coffee, this one's long.",
@@ -35,29 +39,50 @@
   };
 
   var svg = '' +
-    '<svg viewBox="0 0 80 72" aria-hidden="true">' +
-    '<ellipse class="bd-shadow" cx="40" cy="68" rx="22" ry="3"/>' +
-    '<g class="bd-tail"><path d="M54 60 C 68 60, 74 48, 67 37"/></g>' +
-    '<g class="bd-cat">' +
-      '<ellipse class="bd-body" cx="40" cy="55" rx="18" ry="12"/>' +
-      '<g class="bd-head">' +
-        '<path class="bd-fur" d="M27.5 27 L26 12.5 L36.5 21.5 Z M52.5 27 L54 12.5 L43.5 21.5 Z"/>' +
-        '<path class="bd-ear-in" d="M28.6 23.5 L28 16.5 L33.5 21.3 Z M51.4 23.5 L52 16.5 L46.5 21.3 Z"/>' +
-        '<circle class="bd-fur" cx="40" cy="34" r="14"/>' +
+    '<svg viewBox="0 0 96 80" aria-hidden="true">' +
+    '<ellipse class="bd-shadow" cx="48" cy="76" rx="24" ry="3"/>' +
+    // sitting, facing the visitor
+    '<g class="bd-sit">' +
+      '<g class="bd-tail"><path class="bd-tailp" d="M62 70 C 76 70, 83 58, 77 47"/></g>' +
+      '<g class="bd-body">' +
+        '<path class="bd-cape" d="M29 43 C 25 24, 35 9, 48 9 C 61 9, 71 24, 67 43 C 61 37, 35 37, 29 43 Z"/>' +
+        '<ellipse class="bd-fur" cx="48" cy="61" rx="15" ry="12"/>' +
+        '<path class="bd-circuit" d="M40 57 h4 v5 h5 M57 59 h-3 v6"/><circle class="bd-node" cx="49" cy="62" r="1"/><circle class="bd-node" cx="54" cy="65" r="1"/>' +
+        '<g class="bd-capeg"><path class="bd-cape" d="M34 43 C 28 53, 25 64, 21 74 Q 29 71.5, 36 74.5 C 35.5 63, 35.5 52, 38 45 Z M62 43 C 68 53, 71 64, 75 74 Q 67 71.5, 60 74.5 C 60.5 63, 60.5 52, 58 45 Z"/></g>' +
+        '<path class="bd-fur" d="M37 30 L35 15 L44 24 Z M59 30 L61 15 L52 24 Z"/>' +
+        '<path class="bd-ear-in" d="M37.8 26.5 L37 18.5 L42 23.2 Z M58.2 26.5 L59 18.5 L54 23.2 Z"/>' +
+        '<circle class="bd-fur" cx="48" cy="36" r="13"/>' +
+        '<path class="bd-gem" d="M48 25.6 l1.5 1.9 -1.5 1.9 -1.5 -1.9 Z"/>' +
         '<g class="bd-eyes">' +
-          '<ellipse class="bd-eye" cx="34.5" cy="33.5" rx="3.1" ry="3.7"/>' +
-          '<ellipse class="bd-eye" cx="45.5" cy="33.5" rx="3.1" ry="3.7"/>' +
-          '<g class="bd-pupils"><ellipse cx="34.5" cy="33.5" rx="1.15" ry="2.7"/><ellipse cx="45.5" cy="33.5" rx="1.15" ry="2.7"/></g>' +
+          '<ellipse class="bd-eye" cx="43" cy="35" rx="3" ry="3.5"/>' +
+          '<ellipse class="bd-eye" cx="53" cy="35" rx="3" ry="3.5"/>' +
+          '<g class="bd-pupils"><ellipse cx="43" cy="35" rx="1.05" ry="2.6"/><ellipse cx="53" cy="35" rx="1.05" ry="2.6"/></g>' +
         '</g>' +
-        '<path class="bd-shut" d="M31.4 34 q3.1 2.2 6.2 0 M42.4 34 q3.1 2.2 6.2 0"/>' +
-        '<path class="bd-nose" d="M38.5 39.2 L41.5 39.2 L40 40.9 Z"/>' +
-        '<path class="bd-line" d="M40 40.9 q-1.7 2.1 -3.4 0.7 M40 40.9 q1.7 2.1 3.4 0.7"/>' +
-        '<path class="bd-whisk" d="M30 39 L20 37.5 M30 41 L20.5 42.5 M50 39 L60 37.5 M50 41 L59.5 42.5"/>' +
-        '<path class="bd-collar" d="M30 45.5 q10 5 20 0"/><circle class="bd-tag" cx="40" cy="48.6" r="1.9"/>' +
+        '<path class="bd-shut" d="M40 35.5 q3 2.1 6 0 M50 35.5 q3 2.1 6 0"/>' +
+        '<g class="bd-shades"><path d="M38.2 32.4 h8.6 v2.6 q0 3.4 -4.3 3.4 q-4.3 0 -4.3 -3.4 Z M49.2 32.4 h8.6 v2.6 q0 3.4 -4.3 3.4 q-4.3 0 -4.3 -3.4 Z M46.8 33.2 h2.4"/></g>' +
+        '<path class="bd-nose" d="M46.6 40.4 L49.4 40.4 L48 42 Z"/>' +
+        '<path class="bd-line" d="M48 42 q-1.6 2 -3.2 .7 M48 42 q1.6 2 3.2 .7"/>' +
+        '<path class="bd-whisk" d="M39 40 L29 38.5 M39 42 L29.5 43.5 M57 40 L67 38.5 M57 42 L66.5 43.5"/>' +
+        '<ellipse class="bd-fur" cx="42" cy="72" rx="4.2" ry="2.6"/><ellipse class="bd-fur" cx="54" cy="72" rx="4.2" ry="2.6"/>' +
       '</g>' +
-      '<ellipse class="bd-paw" cx="33" cy="65.5" rx="4.2" ry="2.6"/><ellipse class="bd-paw" cx="47" cy="65.5" rx="4.2" ry="2.6"/>' +
+      '<g class="bd-zzz"><text x="66" y="16">z</text><text x="72" y="8">z</text></g>' +
     '</g>' +
-    '<g class="bd-zzz"><text x="58" y="18">z</text><text x="64" y="10">z</text></g>' +
+    // walking, side view facing right
+    '<g class="bd-walk">' +
+      '<g class="bd-tail"><path class="bd-tailp" d="M30 50 C 18 48, 13 37, 19 27"/></g>' +
+      '<path class="bd-leg bd-legB" d="M37 54 L37 71"/><path class="bd-leg bd-legA" d="M60 54 L60 71"/>' +
+      '<g class="bd-bob">' +
+        '<ellipse class="bd-fur" cx="48" cy="51" rx="19" ry="9.5"/>' +
+        '<path class="bd-cape" d="M33 44 C 43 39, 56 39, 63 44 L 60 51 C 52 49, 41 49, 31 54 Z"/>' +
+        '<path class="bd-circuit" d="M40 52 h6 v3 h6"/>' +
+        '<path class="bd-fur" d="M63 34 L63 22 L70 31 Z M71 31 L77 21 L77 34 Z"/>' +
+        '<circle class="bd-fur" cx="70" cy="40" r="10.5"/>' +
+        '<ellipse class="bd-eye" cx="74.5" cy="39" rx="2.3" ry="2.7"/>' +
+        '<path class="bd-nose" d="M79 42 L80.6 42.6 L79 43.6 Z"/>' +
+        '<path class="bd-whisk" d="M76 44 L86 43 M76 45.5 L85 47"/>' +
+      '</g>' +
+      '<path class="bd-leg bd-legA" d="M41 54 L41 71"/><path class="bd-leg bd-legB" d="M64 54 L64 71"/>' +
+    '</g>' +
     '</svg>';
 
   var root, catBtn, bubble, pupils, bubbleTimer, sleepTimer, blinkTimer, pets = 0;
@@ -78,14 +103,15 @@
       setTimeout(function () { root && root.classList.remove("stretch"); }, 600);
     }
     clearTimeout(sleepTimer);
-    sleepTimer = setTimeout(function () { if (root && !root.classList.contains("talking")) root.classList.add("sleep"); }, 25000);
+    sleepTimer = setTimeout(function () { if (root && !root.classList.contains("talking")) { stopWalk(); root.classList.add("sleep"); } }, 45000);
   }
 
   function blinkLoop() {
     clearTimeout(blinkTimer);
     blinkTimer = setTimeout(function () {
       if (!root) return;
-      root.classList.add("blink");
+      root.classList.add(Math.random() < 0.12 ? "glitch" : "blink");
+      setTimeout(function () { root && root.classList.remove("glitch"); }, 320);
       setTimeout(function () { root && root.classList.remove("blink"); }, 140);
       blinkLoop();
     }, 2500 + Math.random() * 4000);
@@ -123,6 +149,51 @@
     say(line);
   }
 
+  // ---- 25. strolling ----
+  var walkTimer, walking = false, hovered = false, x = 14;
+  function vw() { return document.documentElement.clientWidth; }
+  function place(nx) {
+    x = nx;
+    root.style.left = Math.round(x) + "px";
+    root.classList.toggle("bubble-right", x > vw() - 280);
+  }
+  function stopWalk() {
+    if (!walking) return;
+    walking = false;
+    var r = root.getBoundingClientRect();
+    root.classList.remove("moving", "walking");
+    place(r.left);
+  }
+  function pickSpot() {
+    var w = vw(), max = w - 110, dockL = w / 2 - 150, dockR = w / 2 + 150, t;
+    for (var i = 0; i < 6; i++) {
+      t = 10 + Math.random() * Math.max(0, max - 10);
+      if ((t + 96 < dockL || t > dockR) && Math.abs(t - x) > 120) return t;
+    }
+    return x < w / 2 ? Math.max(10, max) : 10;
+  }
+  function walkLoop() {
+    clearTimeout(walkTimer);
+    walkTimer = setTimeout(function () {
+      if (!root) return;
+      var busy = root.classList.contains("sleep") || root.classList.contains("talking") || hovered || document.hidden;
+      if (!busy) {
+        var to = pickSpot(), dist = Math.abs(to - x);
+        walking = true;
+        root.classList.toggle("face-left", to < x);
+        root.style.setProperty("--walk", (dist / 55).toFixed(2) + "s");
+        root.classList.add("walking", "moving");
+        place(to);
+      }
+      walkLoop();
+    }, 7000 + Math.random() * 9000);
+  }
+  function onWalkEnd(e) {
+    if (e.propertyName !== "left" || !walking) return;
+    walking = false;
+    root.classList.remove("walking", "moving");
+  }
+
   function mount() {
     if (root) return;
     root = document.createElement("div");
@@ -135,7 +206,11 @@
     catBtn = root.querySelector(".bd-cat-btn");
     bubble = root.querySelector(".bd-bubble");
     pupils = root.querySelector(".bd-pupils");
-    catBtn.addEventListener("click", pet);
+    catBtn.addEventListener("click", function () { stopWalk(); pet(); });
+    root.addEventListener("pointerenter", function () { hovered = true; stopWalk(); });
+    root.addEventListener("pointerleave", function () { hovered = false; });
+    root.addEventListener("transitionend", onWalkEnd);
+    window.addEventListener("resize", function () { if (root && x > vw() - 100) place(Math.max(10, vw() - 110)); });
     root.querySelector(".bd-close").addEventListener("click", function () {
       say("fine. type 'pet' if you miss me.", 1800);
       setTimeout(unmount, 1500);
@@ -144,7 +219,8 @@
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("keydown", wake);
-    if (!reduce) blinkLoop();
+    place(x);
+    if (!reduce) { blinkLoop(); walkLoop(); }
     wake();
     requestAnimationFrame(function () { root && root.classList.add("in"); });
 
@@ -162,7 +238,8 @@
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("scroll", wake);
     window.removeEventListener("keydown", wake);
-    clearTimeout(sleepTimer); clearTimeout(blinkTimer); clearTimeout(bubbleTimer);
+    clearTimeout(sleepTimer); clearTimeout(blinkTimer); clearTimeout(bubbleTimer); clearTimeout(walkTimer);
+    walking = false;
     root.remove();
     root = null;
   }
@@ -172,6 +249,14 @@
   window.__buddyCall = function () {
     store.set("buddyHidden", "0");
     if (!root) { mount(); setTimeout(function () { say("you called? meow."); }, 400); } else pet();
+  };
+  window.__buddyNeo = function () {
+    if (!root) return;
+    wake();
+    root.classList.add("neo", "glitch");
+    setTimeout(function () { root && root.classList.remove("glitch"); }, 320);
+    say("there is no spoon.");
+    setTimeout(function () { root && root.classList.remove("neo"); }, 16000);
   };
   window.__buddyAway = function () { store.set("buddyHidden", "1"); unmount(); };
 

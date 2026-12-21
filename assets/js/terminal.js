@@ -119,6 +119,7 @@
     expand: function () { commands.domain(["expansion"]); },
     matrix: function () {
       print("Wake up, Neo... the matrix has you.");
+      if (window.__buddyNeo) window.__buddyNeo();
       if (window.__matrixBurst) window.__matrixBurst();
       else print("(reduced-motion is on -- matrix stays calm)");
     },
