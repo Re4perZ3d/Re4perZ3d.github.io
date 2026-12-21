@@ -6,7 +6,7 @@ side: "red"
 summary: "A .NET binary leaks an LDAP password, LDAP leaks a user's own password in plaintext, and a GenericAll edge on the DC turns into Domain Admin via Resource-Based Constrained Delegation."
 tags: ["active-directory", "htb-machine", "rbcd", "bloodhound", "privesc"]
 ---
-**Box:** Support &nbsp;·&nbsp; **OS:** Windows &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.230.181
+**Box:** Support &nbsp;·&nbsp; **OS:** Windows &nbsp;·&nbsp; **Difficulty:** Easy
 
 {{< figure src="solved.png" alt="HTB solved badge for Support" class="solved-badge" >}}
 

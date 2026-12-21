@@ -6,7 +6,7 @@ side: "red"
 summary: "A guest-readable share leaks that trainees share one weak account, a pre-created machine account (BANKING$) still has its lowercase-name password, and an ESC1-vulnerable ADCS template lets that machine account mint an Administrator certificate for a clean DA."
 tags: ["vulnlab", "active-directory", "adcs", "esc1", "certipy", "pre-created-computer"]
 ---
-**Box:** Retro &nbsp;·&nbsp; **Platform:** VulnLab &nbsp;·&nbsp; **OS:** Windows (AD / `retro.vl`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.231.189
+**Box:** Retro &nbsp;·&nbsp; **Platform:** VulnLab &nbsp;·&nbsp; **OS:** Windows (AD / `retro.vl`) &nbsp;·&nbsp; **Difficulty:** Easy
 
 {{< figure src="solved.png" alt="HTB solved badge for Retro" class="solved-badge" >}}
 

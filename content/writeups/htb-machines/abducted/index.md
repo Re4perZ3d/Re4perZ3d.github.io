@@ -6,7 +6,7 @@ side: "red"
 summary: "A Samba print-command injection (CVE-2026-4480) drops a shell as nobody, a reversible rclone password reaches a user, Samba wide links plus force user write an SSH key for lateral movement, and a writable systemd drop-in on smbd turns a group membership into root."
 tags: ["htb-machine", "samba", "cve-2026-4480", "linux-privesc", "systemd", "lateral-movement"]
 ---
-**Box:** Abducted &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.129.191.240
+**Box:** Abducted &nbsp;·&nbsp; **OS:** Linux &nbsp;·&nbsp; **Difficulty:** Medium
 
 {{< figure src="solved.png" alt="HTB solved badge for Abducted" class="solved-badge" >}}
 

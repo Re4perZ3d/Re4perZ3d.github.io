@@ -6,7 +6,7 @@ side: "red"
 summary: "Write access to a logon-script attribute plants a payload that runs as a target user, ForceChangePassword reaches an admin account, and an RODC credential-replication-policy abuse caches and dumps the Administrator hash for a pass-the-hash to the real DC."
 tags: ["htb-machine", "active-directory", "bloodyad", "logon-script", "rodc", "pass-the-hash"]
 ---
-**Box:** Garfield &nbsp;·&nbsp; **OS:** Windows (AD / `garfield.htb`) &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.129.209.45
+**Box:** Garfield &nbsp;·&nbsp; **OS:** Windows (AD / `garfield.htb`) &nbsp;·&nbsp; **Difficulty:** Medium
 
 {{< figure src="solved.png" alt="HTB solved badge for Garfield" class="solved-badge" >}}
 

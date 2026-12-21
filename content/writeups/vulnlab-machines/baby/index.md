@@ -6,7 +6,7 @@ side: "red"
 summary: "An initial password sits in an LDAP description field, one account is stuck in STATUS_PASSWORD_MUST_CHANGE (reset it over kpasswd to log in), and SeBackupPrivilege plus a Volume Shadow Copy lets a low-priv user read NTDS.dit offline for the domain hashes."
 tags: ["vulnlab", "active-directory", "ldap", "sebackupprivilege", "ntds", "shadow-copy"]
 ---
-**Box:** Baby &nbsp;·&nbsp; **Platform:** VulnLab &nbsp;·&nbsp; **OS:** Windows (AD / `baby.vl`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.55.173
+**Box:** Baby &nbsp;·&nbsp; **Platform:** VulnLab &nbsp;·&nbsp; **OS:** Windows (AD / `baby.vl`) &nbsp;·&nbsp; **Difficulty:** Easy
 
 {{< figure src="solved.png" alt="HTB solved badge for Baby" class="solved-badge" >}}
 

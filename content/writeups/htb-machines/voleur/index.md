@@ -6,7 +6,7 @@ side: "red"
 summary: "A Kerberos-only domain: a password-protected spreadsheet cracks to a service account, a targeted kerberoast reaches WinRM, a deleted user is restored from the AD recycle bin and its DPAPI blobs decrypted, and a WSL backup of ntds.dit yields the Administrator hash."
 tags: ["htb-machine", "active-directory", "kerberos", "dpapi", "ntds", "recycle-bin", "wsl"]
 ---
-**Box:** Voleur &nbsp;·&nbsp; **OS:** Windows (AD / `voleur.htb`) &nbsp;·&nbsp; **Difficulty:** Medium &nbsp;·&nbsp; **IP:** 10.10.11.76
+**Box:** Voleur &nbsp;·&nbsp; **OS:** Windows (AD / `voleur.htb`) &nbsp;·&nbsp; **Difficulty:** Medium
 
 {{< figure src="solved.png" alt="HTB solved badge for Voleur" class="solved-badge" >}}
 

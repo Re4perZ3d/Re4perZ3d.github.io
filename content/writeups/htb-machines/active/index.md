@@ -6,7 +6,7 @@ side: "red"
 summary: "Anonymous SMB exposes a legacy Group Policy Preferences file whose AES-encrypted password Microsoft's own public key decrypts, and the recovered service account kerberoasts the Administrator SPN straight to Domain Admin."
 tags: ["htb-machine", "active-directory", "gpp-password", "kerberoasting", "smb"]
 ---
-**Box:** Active &nbsp;·&nbsp; **OS:** Windows (AD / `active.htb`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.29.205
+**Box:** Active &nbsp;·&nbsp; **OS:** Windows (AD / `active.htb`) &nbsp;·&nbsp; **Difficulty:** Easy
 
 {{< figure src="solved.png" alt="HTB solved badge for Active" class="solved-badge" >}}
 

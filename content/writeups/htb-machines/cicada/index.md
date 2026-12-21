@@ -6,7 +6,7 @@ side: "red"
 summary: "A default password in an HR share and a password left in an LDAP description chain through three users into a Backup Operators account, then SeBackupPrivilege dumps the SAM and SYSTEM hives for the local Administrator hash."
 tags: ["htb-machine", "active-directory", "password-spray", "sebackupprivilege", "ldap", "smb"]
 ---
-**Box:** Cicada &nbsp;·&nbsp; **OS:** Windows (AD / `cicada.htb`) &nbsp;·&nbsp; **Difficulty:** Easy &nbsp;·&nbsp; **IP:** 10.129.231.149
+**Box:** Cicada &nbsp;·&nbsp; **OS:** Windows (AD / `cicada.htb`) &nbsp;·&nbsp; **Difficulty:** Easy
 
 {{< figure src="solved.png" alt="HTB solved badge for Cicada" class="solved-badge" >}}
 
