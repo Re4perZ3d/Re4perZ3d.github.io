@@ -36,6 +36,7 @@
         "  cat <name>            open a post by name",
         "  open <section>        jump here (ctf, projects, certs, stats)",
         "  ctf · certs           jump to that section",
+        "  search <words>        search every writeup and article",
         "  matrix                enter the matrix",
         "  social · resume       links",
         "  banner · date · history · clear"
@@ -84,6 +85,11 @@
     ctf: function () { commands.open(["ctf"]); },
     certs: function () { commands.open(["certs"]); },
     projects: function () { commands.open(["projects"]); },
+    search: function (a) {
+      if (window.__siteSearch) window.__siteSearch(a.join(" "));
+      else print("search: not available here", "err");
+    },
+    grep: function (a) { commands.search(a.filter(function (x) { return x.charAt(0) !== "-"; })); },
     matrix: function () {
       print("Wake up, Neo... the matrix has you.");
       if (window.__matrixBurst) window.__matrixBurst();

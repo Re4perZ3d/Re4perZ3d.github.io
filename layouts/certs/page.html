@@ -1,6 +1,6 @@
 {{ define "main" }}
-<article>
-  <p class="cmd">{{ partial "prompt.html" "~/certs" }}cat {{ .File.ContentBaseName }}.md</p>
+<article data-pagefind-body>
+  <p class="cmd" data-pagefind-ignore>{{ partial "prompt.html" "~/certs" }}cat {{ .File.ContentBaseName }}.md</p>
   <header class="post-head">
     <h1>{{ .Title }}</h1>
     <p class="meta">
