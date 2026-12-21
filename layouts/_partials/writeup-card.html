@@ -1,0 +1,24 @@
+{{- $m := partial "writeup-meta.html" . -}}
+{{- $tags := .Params.tags | default slice -}}
+<a class="cat-card box-card side-{{ $m.side }}" href="{{ .RelPermalink }}" data-filter-item
+   data-f-type="{{ $m.type | urlize }}" data-f-os="{{ $m.os | urlize }}" data-f-diff="{{ $m.diff | urlize }}" data-f-side="{{ $m.side }}"
+   data-f-tag="{{ delimit (apply $tags "urlize" ".") " " }}" data-f-year="{{ .Date.Format "2006" }}">
+  <div class="cat-card-top">
+    <span class="box-icon {{ if eq $m.os "Windows" }}os-win{{ else if eq $m.os "Linux" }}os-linux{{ else }}os-dfir{{ end }}" aria-hidden="true">{{ if eq $m.os "Windows" }}W{{ else if eq $m.os "Linux" }}L{{ else }}DF{{ end }}</span>
+    <div class="box-card-head">
+      <h3>{{ .Title }}</h3>
+      <span class="box-platform">{{ $m.platform }}</span>
+    </div>
+    {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+  </div>
+  {{ with .Params.summary }}<p class="cat-card-sum">{{ . | truncate 140 }}</p>{{ else }}{{ with .Content }}<p class="cat-card-sum">{{ . | plainify | truncate 140 }}</p>{{ end }}{{ end }}
+  {{ if $m.diff }}
+  <div class="box-chips">
+    <span class="box-chip diff-{{ $m.diff | lower }}">{{ $m.diff }}</span>
+  </div>
+  {{ end }}
+  <div class="cat-card-foot">
+    {{ with $tags }}<span class="cat-tag">{{ index . 0 }}</span>{{ end }}
+    <span class="cat-more">Read more &rarr;</span>
+  </div>
+</a>

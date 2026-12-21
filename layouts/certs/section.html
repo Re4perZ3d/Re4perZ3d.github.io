@@ -2,5 +2,20 @@
 <p class="cmd">{{ partial "prompt.html" "~/certs" }}ls -l</p>
 <h1>{{ .Title }}</h1>
 {{ with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+{{ $labels := dict "red" "Red team" "blue" "Blue team / DFIR" "intel" "Threat hunting" "purple" "AI security" }}
+{{ $sides := slice }}{{ $issuers := slice }}
+{{ range hugo.Data.stats.certs }}{{ $sides = $sides | append .side }}{{ $issuers = $issuers | append .issuer }}{{ end }}
+<form class="filters" data-filters aria-label="Filter certifications" onsubmit="return false">
+  <p class="filters-cmd"><span class="p-dim">$ </span>ls -l <span class="filters-q" data-filter-q></span></p>
+  <div class="filter-group" role="group" aria-label="focus">
+    <span class="filter-label">-focus</span>
+    {{ range $sides | uniq }}<button type="button" class="filter-chip side-{{ . }}" data-fk="side" data-fv="{{ . }}" aria-pressed="false">{{ index $labels . | default . }}</button>{{ end }}
+  </div>
+  <div class="filter-group" role="group" aria-label="issuer">
+    <span class="filter-label">-issuer</span>
+    {{ range $issuers | uniq }}<button type="button" class="filter-chip" data-fk="issuer" data-fv="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>{{ end }}
+  </div>
+  <p class="filter-status"><span data-filter-count></span> <button type="button" class="filter-clear" data-filter-clear hidden>clear filters</button></p>
+</form>
 {{ partial "certcards.html" . }}
 {{ end }}

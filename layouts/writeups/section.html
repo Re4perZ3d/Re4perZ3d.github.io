@@ -24,50 +24,21 @@
   {{ else }}
   <p class="empty">Empty directory. The first post lands here soon.</p>
   {{ end }}
-{{ else }}
-  {{/* Machine writeups (HTB and VulnLab boxes) carry a consistent, hand-written
-       stat line as the very first line of body content:
-       "**Box:** X · **Platform:** Y · **OS:** Z · **Difficulty:** W · **IP:** ..."
-       Sherlocks don't — they're investigations, not boxes with an OS/difficulty.
-       OS and difficulty are pulled from that line (via the plain-text body, so
-       markdown bold markers don't get in the way) rather than duplicated into
-       frontmatter, so there's exactly one place that data lives. */}}
-  {{ $sec := path.Base .RelPermalink }}
-  {{ $isMachine := or (eq $sec "htb-machines") (eq $sec "vulnlab-machines") }}
-  {{ $platform := "HackTheBox" }}
-  {{ if eq $sec "vulnlab-machines" }}{{ $platform = "VulnLab" }}{{ else if eq $sec "htb-sherlocks" }}{{ $platform = "HTB Sherlock" }}{{ end }}
-  {{ with .Pages.ByDate.Reverse }}
-  <div class="cat-grid">
-    {{ range . }}
-    {{ $os := "" }}{{ $diff := "" }}
-    {{ if $isMachine }}
-      {{ $plain := .Plain }}
-      {{ with findRE `OS:\s*[^·]+` $plain 1 }}{{ $os = index . 0 | strings.TrimPrefix "OS:" | strings.TrimSpace }}{{ end }}
-      {{ if strings.HasPrefix $os "Windows" }}{{ $os = "Windows" }}{{ else if strings.HasPrefix $os "Linux" }}{{ $os = "Linux" }}{{ end }}
-      {{ with findRE `Difficulty:\s*[^·]+` $plain 1 }}{{ $diff = index . 0 | strings.TrimPrefix "Difficulty:" | strings.TrimSpace }}{{ end }}
-    {{ end }}
-    <a class="cat-card box-card side-{{ .Params.side | default "blue" }}" href="{{ .RelPermalink }}">
-      <div class="cat-card-top">
-        <span class="box-icon {{ if eq $os "Windows" }}os-win{{ else if eq $os "Linux" }}os-linux{{ else }}os-dfir{{ end }}" aria-hidden="true">{{ if eq $os "Windows" }}W{{ else if eq $os "Linux" }}L{{ else }}DF{{ end }}</span>
-        <div class="box-card-head">
-          <h3>{{ .Title }}</h3>
-          <span class="box-platform">{{ $platform }}</span>
-        </div>
-        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-      </div>
-      {{ with .Params.summary }}<p class="cat-card-sum">{{ . | truncate 140 }}</p>{{ else }}{{ with .Content }}<p class="cat-card-sum">{{ . | plainify | truncate 140 }}</p>{{ end }}{{ end }}
-      {{ if $diff }}
-      <div class="box-chips">
-        <span class="box-chip diff-{{ $diff | lower }}">{{ $diff }}</span>
-      </div>
-      {{ end }}
-      <div class="cat-card-foot">
-        {{ with .Params.tags }}<span class="cat-tag">{{ index . 0 }}</span>{{ end }}
-        <span class="cat-more">Read more &rarr;</span>
-      </div>
-    </a>
-    {{ end }}
+  {{ with .RegularPagesRecursive.ByDate.Reverse }}
+  <h2 class="all-h" id="all">all writeups</h2>
+  {{ partial "writeup-filters.html" . }}
+  <div class="cat-grid" data-filter-grid>
+    {{ range . }}{{ partial "writeup-card.html" . }}{{ end }}
   </div>
+  <p class="empty filter-empty" hidden>No writeup matches these filters.</p>
+  {{ end }}
+{{ else }}
+  {{ with .Pages.ByDate.Reverse }}
+  {{ partial "writeup-filters.html" . }}
+  <div class="cat-grid" data-filter-grid>
+    {{ range . }}{{ partial "writeup-card.html" . }}{{ end }}
+  </div>
+  <p class="empty filter-empty" hidden>No writeup matches these filters.</p>
   {{ else }}
   <p class="empty">Empty directory. The first post lands here soon.</p>
   {{ end }}

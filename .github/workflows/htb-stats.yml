@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh data/stats.yaml
+      - name: Refresh data/stats.yaml and data/activity.yaml
         env:
           HTB_API_TOKEN: ${{ secrets.HTB_API_TOKEN }}
         run: python3 scripts/update-htb-stats.py
@@ -22,13 +22,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet data/stats.yaml; then
+          if git diff --quiet data/stats.yaml data/activity.yaml; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: refresh HTB stats"
+          git add data/stats.yaml data/activity.yaml
+          git commit -m "chore: refresh HTB stats"
           git push
           # pushes made with GITHUB_TOKEN don't trigger other workflows
           gh workflow run hugo.yml --ref main
