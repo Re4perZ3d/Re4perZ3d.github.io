@@ -1,3 +1,6 @@
 # Latest HTB activity, written daily by scripts/update-htb-stats.py.
-# Shown on the homepage as "currently hacking". Empty until the first run.
-latest: {}
+# Shown on the homepage as "currently hacking".
+latest:
+  type: "root"
+  name: "Phantom"
+  date: "2026-12-22"
